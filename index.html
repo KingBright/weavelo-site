@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const savedScheme = localStorage.getItem("color-scheme");
+      if (savedScheme === "light" || savedScheme === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+      }
+    } catch {}
+  </script>
+  <title>Weavelo 2.0 — 原生硬件加速跨平台远程桌面 · 抢先体验</title>
+  <meta name="description" content="把每一台设备，织成一块无延迟、零遮挡的原生工作空间。纯 Rust 零拷贝 GPU 媒体管线、三层自适应加密网络、wgpu 3D 隐私幕布与 AI Computer Use MCP，现已开启抢先体验意向征集。">
+  <meta property="og:title" content="Weavelo 2.0 — 把多台设备织成一块原生画布">
+  <meta property="og:description" content="面向 macOS、Windows、Linux、Android 与 Web 的下一代零拷贝硬件加速远程桌面与多屏协作套件。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/ui/ui-showcase.png">
+  <link rel="icon" href="assets/brand/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="assets/brand/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/brand/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content" data-i18n="a11y.skip">跳至正文内容</a>
+
+  <!-- Ambient optical refraction backdrop -->
+  <div class="ambient-stage" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--cyan"></div>
+    <div class="ambient-orb ambient-orb--emerald"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <!-- Floating Glass Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Weavelo Home">
+        <span class="brand-mark-wrap">
+          <img class="brand-mark theme-img-light" src="assets/brand/mark-light.svg" alt="" width="30" height="30">
+          <img class="brand-mark theme-img-dark" src="assets/brand/mark-dark.svg" alt="" width="30" height="30">
+        </span>
+        <span class="brand-wordmark">Weavelo</span>
+        <span class="brand-badge mono">2.0</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#features" data-i18n="nav.features">核心体验</a>
+        <a href="#air-design" data-i18n="nav.design">Air 2.0 设计</a>
+        <a href="#curtain" data-i18n="nav.curtain">3D 隐私幕布</a>
+        <a href="#architecture" data-i18n="nav.architecture">网络与管线</a>
+        <a href="#security" data-i18n="nav.security">安全与 AI</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-pill" id="lang-toggle" aria-label="Switch language">
+          <span class="mono" id="lang-toggle-label">EN</span>
+        </button>
+
+        <button type="button" class="icon-pill theme-toggle" id="theme-toggle">
+          <span class="theme-option-to-light">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="10" cy="10" r="3.5"/>
+              <path d="M10 2.2v1.6M10 16.2v1.6M2.2 10h1.6M16.2 10h1.6M4.5 4.5l1.1 1.1M14.4 14.4l1.1 1.1M15.5 4.5l-1.1 1.1M5.6 14.4l-1.1 1.1"/>
+            </svg>
+            <span class="sr-only" data-i18n="theme.toLight">切换至 Prism Air 浅色主题</span>
+          </span>
+          <span class="theme-option-to-dark">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16.5 12.6A6.8 6.8 0 0 1 7.4 3.5a6.8 6.8 0 1 0 9.1 9.1Z"/>
+            </svg>
+            <span class="sr-only" data-i18n="theme.toDark">切换至 Obsidian Craft 深色主题</span>
+          </span>
+        </button>
+
+        <button type="button" class="btn btn-primary btn-sm" data-open-waitlist data-i18n="nav.cta">申请抢先体验</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ==================== HERO ==================== -->
+    <section id="top" class="hero">
+      <div class="container">
+        <div class="hero-copy">
+          <div class="launch-eyebrow">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span class="mono" data-i18n="hero.eyebrow">WEAVELO 2.0 · 抢先体验意向征集</span>
+            <span class="eyebrow-sep" aria-hidden="true">·</span>
+            <span class="eyebrow-sub" data-i18n="hero.eyebrowSub">原生 Rust · 全平台零拷贝</span>
+          </div>
+
+          <h1 class="hero-title" data-i18n="hero.title">
+            把每一台设备，<br>织成一块<span class="text-gradient">无延迟</span>的原生画布。
+          </h1>
+
+          <p class="hero-subtitle" data-i18n="hero.subtitle">
+            面向 macOS、Windows、Linux、Android 与 Web 的下一代硬件加速远程桌面与多屏协作套件。端到端 GPU 零拷贝管线、三层自适应加密网络、纯 Rust 3D 隐私幕布与原生 AI 协同——现已开启首批抢先体验报名。
+          </p>
+
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-primary btn-lg" data-open-waitlist>
+              <span data-i18n="hero.primaryCta">申请抢先体验</span>
+              <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4.5 10h11M10.8 5.2 15.6 10l-4.8 4.8"/>
+              </svg>
+            </button>
+            <a href="#features" class="btn btn-secondary btn-lg" data-i18n="hero.secondaryCta">探索产品特性</a>
+          </div>
+
+          <div class="hero-platforms" aria-label="Supported platforms">
+            <span class="platform-chip">macOS · Metal</span>
+            <span class="platform-chip">Windows · D3D11</span>
+            <span class="platform-chip">Linux · Vulkan / PipeWire</span>
+            <span class="platform-chip">Android · Compose</span>
+            <span class="platform-chip">Web · WebCodecs</span>
+          </div>
+        </div>
+
+        <!-- Hero Interactive Device Stage -->
+        <div class="hero-stage-wrap">
+          <div class="stage-toolbar">
+            <div class="segmented" role="tablist" aria-label="Product views">
+              <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-stage-tab="desktop" data-i18n="stage.tabDesktop">桌面工作台</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-stage-tab="suite" data-i18n="stage.tabSuite">全平台矩阵</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-stage-tab="mobile" data-i18n="stage.tabMobile">移动随行端</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-stage-tab="web" data-i18n="stage.tabWeb">Web 控制台</button>
+            </div>
+
+            <div class="stage-telemetry mono" aria-label="Pipeline capabilities">
+              <span class="telemetry-pill"><span class="dot-emerald" aria-hidden="true"></span>HEVC 4:4:4</span>
+              <span class="telemetry-pill">0-Copy GPU</span>
+              <span class="telemetry-pill">Session-v3 · ChaCha20</span>
+            </div>
+          </div>
+
+          <div class="hero-stage-frame">
+            <!-- Panel 1: Desktop + Floating Mobile Companion (LCP) -->
+            <div class="stage-panel is-active" data-stage-panel="desktop">
+              <div class="stage-composition">
+                <figure class="device-desktop">
+                  <img class="theme-img-dark" src="assets/ui/ui-desktop-dark.png" alt="Weavelo Air 2.0 桌面端 Obsidian Craft 深色工作台实机界面" width="1400" height="1024" fetchpriority="high">
+                  <img class="theme-img-light" src="assets/ui/ui-desktop-light.png" alt="Weavelo Air 2.0 桌面端 Prism Air 浅色工作台实机界面" width="1400" height="1024" fetchpriority="high">
+                </figure>
+                <figure class="device-mobile-float">
+                  <div class="phone-bezel">
+                    <img class="theme-img-dark" src="assets/ui/ui-mobile-dark.png" alt="Weavelo Android 客户端 Obsidian Craft 深色界面" width="540" height="1200">
+                    <img class="theme-img-light" src="assets/ui/ui-mobile-light.png" alt="Weavelo Android 客户端 Prism Air 浅色界面" width="540" height="1200">
+                  </div>
+                </figure>
+              </div>
+              <div class="stage-caption">
+                <span class="caption-badge mono">GPUI + BLADE + COMPOSE</span>
+                <span data-i18n="stage.capDesktop">实机截图 · 自动响应系统与右上角 Prism Air / Obsidian Craft 实时双主题切换</span>
+              </div>
+            </div>
+
+            <!-- Panel 2: Full Suite Overview -->
+            <div class="stage-panel" data-stage-panel="suite" hidden>
+              <figure class="device-single">
+                <img src="assets/ui/ui-showcase.png" alt="Weavelo Air 2.0 全平台多端统一界面矩阵与 3D 隐私幕布实机展示" width="2400" height="1470" fetchpriority="low" loading="lazy">
+              </figure>
+              <div class="stage-caption">
+                <span class="caption-badge mono">WEAVELO AIR 2.0</span>
+                <span data-i18n="stage.capSuite">单一设计 Token 驱动桌面端、Android 端、Web 端与 3D 隐私幕布视觉体系</span>
+              </div>
+            </div>
+
+            <!-- Panel 3: Dual Mobile Showcase -->
+            <div class="stage-panel" data-stage-panel="mobile" hidden>
+              <div class="mobile-duo-stage">
+                <figure class="phone-showcase-card">
+                  <div class="phone-bezel phone-bezel--lg">
+                    <img src="assets/ui/ui-mobile-light.png" alt="Weavelo Android Prism Air 浅色界面" width="540" height="1200" fetchpriority="low" loading="lazy">
+                  </div>
+                  <figcaption class="mono">Prism Air · Light</figcaption>
+                </figure>
+                <div class="mobile-duo-copy">
+                  <span class="kicker mono">JETPACK COMPOSE · MEDIACODEC · RUST JNI</span>
+                  <h2 data-i18n="stage.mobileTitle">把整张桌面装进口袋，也能把手机投向大屏</h2>
+                  <p data-i18n="stage.mobileDesc">原生硬件解码与 0-FPS 静态省电渲染，支持折叠屏自动重建 EGLSurface、双向触控板与直触切换、边缘 5dp 局部呼出细柄，不剥夺系统手势，也不遮挡远端画面。</p>
+                  <ul class="mini-check-list">
+                    <li data-i18n="stage.mobileLi1">支持手机看电脑、电脑控手机、手机连手机全双向拓扑</li>
+                    <li data-i18n="stage.mobileLi2">内置快捷键扩展栏（Esc / Tab / Ctrl / Alt / Cmd）与远程唤醒 WoL</li>
+                    <li data-i18n="stage.mobileLi3">前后置摄像头与单应用窗口实时共享</li>
+                  </ul>
+                </div>
+                <figure class="phone-showcase-card">
+                  <div class="phone-bezel phone-bezel--lg">
+                    <img src="assets/ui/ui-mobile-dark.png" alt="Weavelo Android Obsidian Craft 深色界面" width="540" height="1200" fetchpriority="low" loading="lazy">
+                  </div>
+                  <figcaption class="mono">Obsidian Craft · Dark</figcaption>
+                </figure>
+              </div>
+            </div>
+
+            <!-- Panel 4: Web Console -->
+            <div class="stage-panel" data-stage-panel="web" hidden>
+              <figure class="device-single device-single--web">
+                <img class="theme-img-dark" src="assets/ui/ui-web-dark.png" alt="Weavelo Web 控制台深色主题" width="1280" height="800" fetchpriority="low" loading="lazy">
+                <img class="theme-img-light" src="assets/ui/ui-web-light.png" alt="Weavelo Web 控制台浅色主题" width="1280" height="800" fetchpriority="low" loading="lazy">
+              </figure>
+              <div class="stage-caption">
+                <span class="caption-badge mono">WEBCODECS · WASM</span>
+                <span data-i18n="stage.capWeb">轻量浏览器观看端，打开网页即可接入同一套零遮挡远控工作流</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Engineering Spec Strip -->
+        <div class="spec-strip reveal" aria-label="Key architectural specifications">
+          <div class="spec-tile">
+            <span class="spec-value mono">0-Copy</span>
+            <span class="spec-label" data-i18n="spec.zeroCopy">全链路 GPU 原生互操作，默认路径零 CPU 转色</span>
+          </div>
+          <div class="spec-tile">
+            <span class="spec-value mono">4:4:4</span>
+            <span class="spec-label" data-i18n="spec.chroma">端到端协商式 HEVC 4:4:4，代码与小字如本地锐利</span>
+          </div>
+          <div class="spec-tile">
+            <span class="spec-value mono">3-Tier</span>
+            <span class="spec-label" data-i18n="spec.network">LAN 直连 → P2P 打洞热升级 → 加密中继无缝兜底</span>
+          </div>
+          <div class="spec-tile">
+            <span class="spec-value mono">10+ 3D</span>
+            <span class="spec-label" data-i18n="spec.curtain">纯 Rust wgpu 硬件隐私幕布，支持锁屏直接远程解锁</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BENTO FEATURES ==================== -->
+    <section id="features" class="section deferred-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker mono" data-i18n="features.kicker">01 · CORE ENGINEERING</span>
+          <h2 class="section-title" data-i18n="features.title">每一帧、每一次按键，都按本地原生标准打磨</h2>
+          <p class="section-desc" data-i18n="features.desc">拒绝 Electron 壳子与软件转码妥协。Weavelo 以纯 Rust 单二进制内核直连各平台图形与媒体底层，重新定义跨设备协作的手感。</p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Card 1: Zero-Copy Media Pipeline (Wide) -->
+          <article class="bento-card bento-card--wide reveal">
+            <div class="bento-top">
+              <span class="card-pill mono">ZERO-COPY HARDWARE PIPELINE</span>
+              <span class="card-metric mono">HEVC 4:4:4 / 4:2:0</span>
+            </div>
+            <h3 data-i18n="feat1.title">8 阶段零拷贝硬件编解码管线</h3>
+            <p data-i18n="feat1.desc">从系统底层直采到原生 GPU 表面直出：macOS ScreenCaptureKit + VideoToolbox + CVPixelBuffer、Windows WGC（自动隐藏黄色边框）+ Media Foundation + D3D11、Linux PipeWire / KWin + VA-API + DMA-BUF，搭配自适应码率（ABR）、快速滚动防模糊与远端可视区智能裁剪。</p>
+            <div class="pipeline-pills mono">
+              <span>ScreenCaptureKit</span>
+              <span>Windows Graphics Capture</span>
+              <span>PipeWire · KWin</span>
+              <span>Blade GPU Interop</span>
+              <span>Scroll Anti-Blur</span>
+            </div>
+          </article>
+
+          <!-- Card 2: Zero-Occlusion HUD -->
+          <article class="bento-card reveal">
+            <div class="bento-top">
+              <span class="card-pill mono">SCREEN-FIRST UX</span>
+            </div>
+            <h3 data-i18n="feat2.title">全场景零遮挡浮动 HUD</h3>
+            <p data-i18n="feat2.desc">远控画面永远占满每一寸视口，不固定预留工具栏宽高，也不常驻遮挡浮窗。桌面顶部 48×4 逻辑像素微细柄仅响应显式点击，拖动远端标题栏绝不误触；支持独立应用窗口共享并携带真实 64×64 应用图标。</p>
+            <div class="hud-mini-demo" aria-hidden="true">
+              <div class="hud-handle"></div>
+              <div class="hud-pill-row mono">
+                <span>来源</span><span>文件</span><span>幕布</span><span>全屏</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: Native Input & Private Audio -->
+          <article class="bento-card reveal">
+            <div class="bento-top">
+              <span class="card-pill mono">NATIVE INPUT & AUDIO</span>
+            </div>
+            <h3 data-i18n="feat3.title">跨系统原生级输入与私密音频</h3>
+            <p data-i18n="feat3.desc">跨 OS 智能 Cmd/Ctrl 映射、远端光标形状实时同步、心跳门控 50ms 长按连发、触控板双指捏合缩放、零剪贴板污染的中文 IME 注入。连接时被控端默认本地静音、仅远端输出，并内置低延迟双向 Opus 语音对讲与手柄转发。</p>
+          </article>
+
+          <!-- Card 4: Screen Wall & Power -->
+          <article class="bento-card reveal">
+            <div class="bento-top">
+              <span class="card-pill mono">MULTI-SCREEN WALL</span>
+            </div>
+            <h3 data-i18n="feat4.title">多屏墙聚合与远程电源控制</h3>
+            <p data-i18n="feat4.desc">单窗口同时拼合多台主机、多块显示器与独立应用窗口，支持自定义编排与独立焦控切换。内置 Wake-on-LAN 远程唤醒、远程锁屏/休眠电源控制，以及远端主机升级重启后的无感自动重连。</p>
+          </article>
+
+          <!-- Card 5: Multi-Lane QoS & Video-Free Transfer (Wide) -->
+          <article class="bento-card bento-card--wide reveal">
+            <div class="bento-top">
+              <span class="card-pill mono">MULTI-LANE QoS SCHEDULER</span>
+              <span class="card-metric mono">4 INDEPENDENT LANES</span>
+            </div>
+            <h3 data-i18n="feat5.title">四车道独立调度，传大文件绝不拖慢画面一毫秒</h3>
+            <p data-i18n="feat5.desc">将实时视频、实时音频、交互输入与可靠对象传输拆分为四条独立 QoS 车道：实时画面与键鼠输入享有绝对抢占权，大文件与目录树流式传输（含 CRC32 校验与随时取消）自动施加背压；即使不打开远程视频，也可直接完成跨设备文件与剪贴板秒传。</p>
+            <div class="qos-bars" aria-hidden="true">
+              <div class="qos-row"><span class="mono">0x05 RealtimeVideo</span><div class="qos-track"><div class="qos-fill qos-fill--emerald" style="width:94%"></div></div><span class="mono qos-prio">P0</span></div>
+              <div class="qos-row"><span class="mono">0x05 RealtimeAudio</span><div class="qos-track"><div class="qos-fill qos-fill--cyan" style="width:88%"></div></div><span class="mono qos-prio">P0</span></div>
+              <div class="qos-row"><span class="mono">InteractiveControl</span><div class="qos-track"><div class="qos-fill qos-fill--sky" style="width:98%"></div></div><span class="mono qos-prio">P0</span></div>
+              <div class="qos-row"><span class="mono">0x04 ReliableObject</span><div class="qos-track"><div class="qos-fill qos-fill--amber" style="width:62%"></div></div><span class="mono qos-prio">P1 · Backpressure</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== WEAVELO AIR 2.0 DUAL THEME COMPARATOR ==================== -->
+    <section id="air-design" class="section deferred-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker mono" data-i18n="design.kicker">02 · WEAVELO AIR 2.0 DESIGN SYSTEM</span>
+          <h2 class="section-title" data-i18n="design.title">织光青靛与暗曜石墨，三端像素级一致的精密器物美学</h2>
+          <p class="section-desc" data-i18n="design.desc">由单一设计 Token 源统一驱动 Desktop（GPUI）、Android（Compose）与 Web，主正文严格遵循 WCAG AAA ≥ 7:1 对比度。拖动下方分割手柄，实时对比 Prism Air 与 Obsidian Craft 双主题质感。</p>
+        </div>
+
+        <div class="comparator-shell reveal">
+          <div class="comparator-stage" id="theme-comparator" style="--split: 50%;">
+            <img class="comp-img comp-img--base" src="assets/ui/ui-desktop-dark.png" alt="Obsidian Craft 深色主题桌面工作台" width="1400" height="1024" loading="lazy">
+            <div class="comp-overlay">
+              <img class="comp-img comp-img--top" src="assets/ui/ui-desktop-light.png" alt="Prism Air 浅色主题桌面工作台" width="1400" height="1024" loading="lazy">
+            </div>
+            <div class="comp-tag comp-tag--left mono">Prism Air · Light</div>
+            <div class="comp-tag comp-tag--right mono">Obsidian Craft · Dark</div>
+            <div class="comp-divider" aria-hidden="true">
+              <div class="comp-knob">
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 6 3 10l4 4M13 6l4 4-4 4"/>
+                </svg>
+              </div>
+            </div>
+            <input class="comp-range" id="comparator-range" type="range" min="4" max="96" value="50" aria-label="拖动对比 Prism Air 浅色与 Obsidian Craft 深色主题">
+          </div>
+
+          <div class="token-strip">
+            <div class="token-group">
+              <span class="token-group-title mono">PRISM AIR · LIGHT</span>
+              <div class="swatch-row mono">
+                <span class="swatch"><i style="background:#F4F7FA"></i>#F4F7FA</span>
+                <span class="swatch"><i style="background:#087A8A"></i>#087A8A</span>
+                <span class="swatch"><i style="background:#10B981"></i>#10B981</span>
+                <span class="swatch"><i style="background:#0F172A"></i>#0F172A</span>
+              </div>
+            </div>
+            <div class="token-cert mono">
+              <span class="cert-badge">WCAG AAA ≥ 7:1</span>
+              <span data-i18n="design.cert">桌面 · 移动 · Web 单一 Token 源自动门禁校验</span>
+            </div>
+            <div class="token-group">
+              <span class="token-group-title mono">OBSIDIAN CRAFT · DARK</span>
+              <div class="swatch-row mono">
+                <span class="swatch"><i style="background:#0F131A"></i>#0F131A</span>
+                <span class="swatch"><i style="background:#38CFE0"></i>#38CFE0</span>
+                <span class="swatch"><i style="background:#34D399"></i>#34D399</span>
+                <span class="swatch"><i style="background:#F1F5F9"></i>#F1F5F9</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== AAA 3D PRIVACY CURTAIN ==================== -->
+    <section id="curtain" class="section deferred-section">
+      <div class="container">
+        <div class="section-head section-head--row reveal">
+          <div>
+            <span class="section-kicker mono" data-i18n="curtain.kicker">03 · AAA 3D PRIVACY CURTAIN</span>
+            <h2 class="section-title" data-i18n="curtain.title">远控隐身术：你的画面，只有你能看见</h2>
+            <p class="section-desc" data-i18n="curtain.desc">基于纯 Rust wgpu 渲染引擎打造，零 WebView 依赖。远控连接时自动或一键覆盖被控端多块物理显示器——办公室里呈现灵动 3D 艺术幕布，你的远端视口依然清晰如常，更支持在主机锁屏状态下保持幕布覆盖并直接远程解锁。</p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm motion-toggle-btn" id="motion-toggle">
+            <span data-i18n="motion.pause">暂停动效</span>
+          </button>
+        </div>
+
+        <div class="curtain-studio reveal" id="curtain-studio" style="--scene-accent: #38CFE0; --scene-secondary: #0F3D5E;">
+          <!-- Featured Display Shield Preview -->
+          <div class="curtain-hero-card">
+            <div class="curtain-monitor">
+              <div class="curtain-monitor-bar">
+                <span class="mon-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="mono mon-title" id="curtain-active-code">wgpu :: cyber_kun</span>
+                <span class="mon-shield mono" data-i18n="curtain.shieldStatus">物理屏已遮蔽 · 远控正常</span>
+              </div>
+              <div class="curtain-monitor-viewport">
+                <img id="curtain-active-img" src="assets/curtain/cyber_kun.png" alt="Cyber Kun 3D 隐私幕布实机渲染预览" width="280" height="158" loading="lazy">
+                <div class="curtain-vignette" aria-hidden="true"></div>
+                <div class="curtain-hud-badge mono">
+                  <span class="dot-emerald" aria-hidden="true"></span>
+                  <span id="curtain-active-tech">GPU Spine Skinning · Multi-Monitor Sync</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="curtain-detail-copy">
+              <div class="curtain-detail-head">
+                <h3 id="curtain-active-title">苍穹鲲影 · Cyber Kun</h3>
+                <span class="curtain-tag mono" id="curtain-active-badge">AAA 3D</span>
+              </div>
+              <p id="curtain-active-desc">精雕网格配合路径历史 GPU 骨骼蒙皮，巨鲲在深邃星海与极光云海间丝滑游弋，多显示器跨屏无缝联动。</p>
+
+              <div class="curtain-guarantees">
+                <div class="guarantee-item">
+                  <strong data-i18n="curtain.g1Title">锁屏直接远程解锁</strong>
+                  <span data-i18n="curtain.g1Desc">主机锁屏时全程维持 3D 幕布覆盖，远控端完成解锁无闪烁泄露。</span>
+                </div>
+                <div class="guarantee-item">
+                  <strong data-i18n="curtain.g2Title">系统级严格解锁保护</strong>
+                  <span data-i18n="curtain.g2Desc">默认自动启用，支持系统原生鉴权与 PBKDF2 自定义解锁密码，零提示遮罩与本地光标隐藏。</span>
+                </div>
+                <div class="guarantee-item">
+                  <strong data-i18n="curtain.g3Title">Live Shader Gallery</strong>
+                  <span data-i18n="curtain.g3Desc">内置实时着色器画廊运行时，支持 GLSL/WGSL 安全预检与动态分辨率缩放（DRS）。</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 11 Real Scene Cards Picker -->
+          <div class="curtain-grid" role="listbox" aria-label="3D Privacy Curtain scenes" id="curtain-picker">
+            <!-- Populated cleanly with static markup for instant SSR/no-JS fallback -->
+            <button type="button" class="scene-card is-active" role="option" aria-selected="true" data-scene="cyber_kun">
+              <img src="assets/curtain/cyber_kun.png" alt="苍穹鲲影 Cyber Kun" width="280" height="158" loading="lazy">
+              <span class="scene-meta"><strong>苍穹鲲影</strong><em class="mono">cyber_kun</em></span>
+            </button>
+            <button type="button" class="scene-card" role="option" aria-selected="false" data-scene="aquarium">
+              <img src="assets/curtain/aquarium.png" alt="深海生态水族馆 Aquarium" width="280" height="158" loading="lazy">
+              <span class="scene-meta"><strong>生态水族馆</strong><em class="mono">aquarium</em></span>
+            </button>
+            <button type="button" class="scene-card" role="option" aria-selected="false" data-scene="cute_pet">
+              <img src="assets/curtain/cute_pet.png" alt="光线步进萌宠 Cute Pet" width="280" height="158" loading="lazy">
+              <span class="scene-meta"><strong>SDF 萌宠</strong><em class="mono">cute_pet</em></span>
+            </button>
+            <button type="button" class="scene-card" role="option" aria-selected="false" data-scene="aurora_silk">
+              <img src="assets/curtain/aurora_silk.png" alt="极光织锦 Aurora Silk" width="280" height="158" loading="lazy">
+              <span class="scene-meta"><strong>体积极光</strong><em class="mono">aurora_silk</em></span>
+            </button>
+            <button type="button" class="scene-card" role="option" aria-selected="false" data-scene="starship">
+              <img src="assets/curtain/starship.png" alt="星舰巡航 Starship" width="280" height="158" loading="lazy">
+              <span class="scene-meta"><strong>星舰巡航</strong><em class="mono">starship</em></span>
+            </button>
+            <button type="button" class="scene-card" role="option" aria-selected="false" data-scene="holo_prism">
+              <img src="assets/curtain/holo_prism.png" alt="全息棱镜 Holo Prism" width="280" height="158" loading="lazy">
+              <span class="scene-meta"><strong>全息棱镜</strong><em class="mono">holo_prism</em></span>
+            </button>
+            <button type="button" class="scene-card" role="option" aria-selected="false" data-scene="zen_wave">
+              <img src="assets/curtain/zen_wave.png" alt="禅意光波 Zen Wave" width="280" height="158" loading="lazy">
+              <span class="scene-meta"><strong>禅意光波</strong><em class="mono">zen_wave</em></span>
+            </button>
+            <button type="button" class="scene-card" role="option" aria-selected="false" data-scene="flip_clock">
+              <img src="assets/curtain/flip_clock.png" alt="精密翻页钟 Flip Clock" width="280" height="158" loading="lazy">
+              <span class="scene-meta"><strong>精密翻页钟</strong><em class="mono">flip_clock</em></span>
+            </button>
+            <button type="button" class="scene-card" role="option" aria-selected="false" data-scene="cyber_build">
+              <img src="assets/curtain/cyber_build.png" alt="赛博构筑 Cyber Build" width="280" height="158" loading="lazy">
+              <span class="scene-meta"><strong>赛博构筑</strong><em class="mono">cyber_build</em></span>
+            </button>
+            <button type="button" class="scene-card" role="option" aria-selected="false" data-scene="live_shader">
+              <img src="assets/curtain/live_shader.png" alt="实时着色器画廊 Live Shader" width="280" height="158" loading="lazy">
+              <span class="scene-meta"><strong>Shader 画廊</strong><em class="mono">live_shader</em></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3-TIER NETWORK & PIPELINE ==================== -->
+    <section id="architecture" class="section deferred-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker mono" data-i18n="arch.kicker">04 · ADAPTIVE NETWORKING</span>
+          <h2 class="section-title" data-i18n="arch.title">三层自适应加密网络，无需折腾任何第三方组网</h2>
+          <p class="section-desc" data-i18n="arch.desc">无论身处同一局域网、跨城公网还是复杂对称 NAT，Weavelo 自动选择最低延迟链路，并在后台持续尝试从 Relay 热升级至直连 P2P。</p>
+        </div>
+
+        <div class="tier-cards reveal">
+          <button type="button" class="tier-card is-active" data-tier="lan">
+            <div class="tier-head">
+              <span class="tier-num mono">TIER 01</span>
+              <span class="tier-badge tier-badge--emerald mono">PRIORITY 1</span>
+            </div>
+            <h3 data-i18n="tier1.title">LAN 零配置直连</h3>
+            <p data-i18n="tier1.desc">基于 RPDISC1 局域网自动发现，内置语义去重与虚拟 TUN 网卡过滤，同网段设备秒级直连、零中转开销。</p>
+          </button>
+
+          <button type="button" class="tier-card" data-tier="p2p">
+            <div class="tier-head">
+              <span class="tier-num mono">TIER 02</span>
+              <span class="tier-badge tier-badge--cyan mono">HOT UPGRADE</span>
+            </div>
+            <h3 data-i18n="tier2.title">智能 P2P 打洞与热升级</h3>
+            <p data-i18n="tier2.desc">NAT-PMP/UPnP 映射 + 对称 NAT Birthday 打洞 + Happy Eyeballs 握手竞速 + Relay→P2P 双向确认热升级 + 黑洞熔断器；连通后信令节点立即退出热路径。</p>
+          </button>
+
+          <button type="button" class="tier-card" data-tier="relay">
+            <div class="tier-head">
+              <span class="tier-num mono">TIER 03</span>
+              <span class="tier-badge tier-badge--amber mono">ZERO PLAINTEXT</span>
+            </div>
+            <h3 data-i18n="tier3.title">UDP / WSS 加密中继兜底</h3>
+            <p data-i18n="tier3.desc">严格防火墙与企业复杂网络下无缝切换至 UDP 或 TLS WebSocket 中继。中继仅做不透明密文转发，设备组密钥永不离开终端。</p>
+          </button>
+        </div>
+
+        <div class="diagram-card reveal">
+          <img src="assets/ui/network-pipeline.svg" alt="Weavelo 三层自适应网络（LAN 到 P2P 到 Relay）与 8 阶段零拷贝媒体管线架构图" width="1200" height="540" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECURITY & AI-NATIVE MCP ==================== -->
+    <section id="security" class="section deferred-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker mono" data-i18n="sec.kicker">05 · ZERO-TRUST & AI-NATIVE</span>
+          <h2 class="section-title" data-i18n="sec.title">端到端密码学底座，为人类与 AI Agent 共同设计</h2>
+          <p class="section-desc" data-i18n="sec.desc">把安全边界钉死在终端，把控制权始终交还给用户——无论是个人多设备互联、自托管私有节点，还是面向未来的 AI 桌面协作。</p>
+        </div>
+
+        <div class="dual-pillars">
+          <!-- Pillar 1: Session-v3 Security -->
+          <article class="pillar-card reveal">
+            <div class="pillar-header">
+              <span class="card-pill mono">SESSION-V3 CRYPTOGRAPHY</span>
+              <h3 data-i18n="sec1.title">强制端到端加密，拒绝任何静默降级</h3>
+              <p data-i18n="sec1.desc">配对会话全面采用 Session-v3 双向 4 次握手协议，绑定双方随机挑战与完整握手上下文，派生独立双向流量密钥。即使经过中继节点，也无法窃听或伪造任何一帧画面与按键。</p>
+            </div>
+            <dl class="crypto-specs mono">
+              <div><dt>AEAD Cipher</dt><dd>ChaCha20-Poly1305</dd></div>
+              <div><dt>Handshake</dt><dd>4-Flight Mutual Auth</dd></div>
+              <div><dt>Anti-Replay</dt><dd>4096-Record Sliding Window</dd></div>
+              <div><dt>Clock Sync</dt><dd>4-Timestamp Offset / RTT</dd></div>
+              <div><dt>Key Boundary</dt><dd>Device Group Secret Never Leaves Peer</dd></div>
+            </dl>
+          </article>
+
+          <!-- Pillar 2: Computer Use MCP & Ecosystem -->
+          <article class="pillar-card reveal">
+            <div class="pillar-header">
+              <span class="card-pill mono">AI-NATIVE COMPUTER USE</span>
+              <h3 data-i18n="sec2.title">原生 Computer Use MCP 与主机生态扩展</h3>
+              <p data-i18n="sec2.desc">内置 JSON-RPC 2.0 stdio MCP 服务。在用户显式本地授权下，AI Agent 可安全获取结构化桌面快照、局部高精度放大与批处理动作编排，人类操作随时一键接管；并内建 PS5 Remote Play 桥接能力。</p>
+            </div>
+            <div class="code-preview" aria-label="Illustrative MCP capability snippet">
+              <div class="code-bar mono">
+                <span>weavelo --mcp-server</span>
+                <span class="code-status"><i class="dot-emerald" aria-hidden="true"></i>Explicit Consent Guard</span>
+              </div>
+              <pre class="mono"><code>{
+  "protocol": "JSON-RPC 2.0 / stdio",
+  "capabilities": [
+    "snapshot.structured",
+    "viewport.zoom_region",
+    "input.batch_actions",
+    "browser.cdp_inspect"
+  ],
+  "safety": "human_takeover_priority"
+}</code></pre>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EARLY ACCESS REGISTRATION ==================== -->
+    <section id="early-access" class="section deferred-section">
+      <div class="container">
+        <div class="waitlist-shell reveal">
+          <div class="waitlist-intro">
+            <span class="launch-eyebrow launch-eyebrow--compact">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span class="mono" data-i18n="wl.badge">EARLY ACCESS · 首批内测意向征集</span>
+            </span>
+            <h2 class="waitlist-title" data-i18n="wl.title">抢先预约 Weavelo 2.0 体验资格</h2>
+            <p class="waitlist-desc" data-i18n="wl.desc">我们正在分批邀请跨平台开发者、多屏创作者与极客团队参与早期体验。留下你的常用设备与核心场景，我们将在对应平台开放名额时第一时间通知你。</p>
+
+            <ul class="waitlist-perks">
+              <li>
+                <span class="perk-index mono">01</span>
+                <div>
+                  <strong data-i18n="wl.perk1Title">首批抢先体验邀请</strong>
+                  <span data-i18n="wl.perk1Desc">按报名设备组合优先发放 macOS / Windows / Linux / Android 内测资格。</span>
+                </div>
+              </li>
+              <li>
+                <span class="perk-index mono">02</span>
+                <div>
+                  <strong data-i18n="wl.perk2Title">零噪音更新通知</strong>
+                  <span data-i18n="wl.perk2Desc">仅在正式开放测试或重大版本发布时联系，绝无营销垃圾邮件。</span>
+                </div>
+              </li>
+              <li>
+                <span class="perk-index mono">03</span>
+                <div>
+                  <strong data-i18n="wl.perk3Title">直接影响路线图优先级</strong>
+                  <span data-i18n="wl.perk3Desc">你提交的跨系统痛点、显示设备与工作流需求将直接进入产品排期。</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Inline Waitlist Form -->
+          <div class="waitlist-card">
+            <form class="waitlist-form" id="inline-waitlist-form" data-waitlist-form novalidate>
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="wl-name" data-i18n="form.nameLabel">称呼 / GitHub ID <span class="req">*</span></label>
+                  <input id="wl-name" name="name" type="text" required autocomplete="name" placeholder="例如：Alex 或 @your-id" data-i18n-placeholder="form.namePlaceholder">
+                </div>
+                <div class="field">
+                  <label for="wl-email" data-i18n="form.emailLabel">联系邮箱 <span class="req">*</span></label>
+                  <input id="wl-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+                </div>
+              </div>
+
+              <fieldset class="chip-fieldset">
+                <legend data-i18n="form.platformsLegend">常用设备平台（可多选）</legend>
+                <div class="chip-group">
+                  <label class="select-chip"><input type="checkbox" name="platforms" value="macOS" checked><span>macOS</span></label>
+                  <label class="select-chip"><input type="checkbox" name="platforms" value="Windows"><span>Windows</span></label>
+                  <label class="select-chip"><input type="checkbox" name="platforms" value="Linux"><span>Linux</span></label>
+                  <label class="select-chip"><input type="checkbox" name="platforms" value="Android"><span>Android</span></label>
+                  <label class="select-chip"><input type="checkbox" name="platforms" value="Web"><span>Web</span></label>
+                </div>
+              </fieldset>
+
+              <fieldset class="chip-fieldset">
+                <legend data-i18n="form.scenariosLegend">核心使用场景（可多选）</legend>
+                <div class="chip-group">
+                  <label class="select-chip"><input type="checkbox" name="scenarios" value="跨设备开发与多屏协作" checked><span data-i18n="form.scDev">跨设备开发与多屏协作</span></label>
+                  <label class="select-chip"><input type="checkbox" name="scenarios" value="手机随时远控电脑"><span data-i18n="form.scMobile">手机随时远控电脑</span></label>
+                  <label class="select-chip"><input type="checkbox" name="scenarios" value="3D 隐私幕布办公"><span data-i18n="form.scCurtain">3D 隐私幕布办公</span></label>
+                  <label class="select-chip"><input type="checkbox" name="scenarios" value="AI Agent / MCP 自动化"><span data-i18n="form.scAi">AI Agent / MCP 自动化</span></label>
+                  <label class="select-chip"><input type="checkbox" name="scenarios" value="大文件与私密音频"><span data-i18n="form.scFile">大文件与私密音频</span></label>
+                </div>
+              </fieldset>
+
+              <div class="field">
+                <label for="wl-notes" data-i18n="form.notesLabel">最期待的特性或当前远程工具痛点（选填）</label>
+                <textarea id="wl-notes" name="notes" rows="3" placeholder="例如：希望在 MacBook 上无延迟控制家里的 Linux 工作站与 Windows 游戏机..." data-i18n-placeholder="form.notesPlaceholder"></textarea>
+              </div>
+
+              <p class="form-error" data-form-error role="alert" hidden></p>
+
+              <button type="submit" class="btn btn-primary btn-lg btn-block" data-i18n="form.submit">生成抢先体验意向登记</button>
+              <p class="form-footnote" data-i18n="form.privacyNote">隐私保护：提交意向单至 GitHub 公开登记区时会自动隐藏你的私人邮箱，仅提交称呼、平台与场景需求。</p>
+            </form>
+
+            <!-- Confirmation Pass State -->
+            <div class="waitlist-success" data-waitlist-success hidden>
+              <div class="pass-header">
+                <span class="pass-badge mono"><i class="dot-emerald" aria-hidden="true"></i>EARLY ACCESS PASS</span>
+                <span class="pass-code mono" data-pass-code>WV-EA-000000</span>
+              </div>
+              <h3 data-i18n="success.title">你的抢先体验意向已就绪</h3>
+              <p class="pass-subtitle" data-pass-subtitle data-i18n="success.desc">点击下方按钮一键提交至 GitHub 官方意向登记区（已自动脱敏私人邮箱），或复制凭证信息留存。</p>
+
+              <dl class="pass-summary mono" data-pass-summary></dl>
+
+              <div class="pass-actions">
+                <a class="btn btn-primary btn-lg btn-block" data-github-submit href="#" target="_blank" rel="noopener noreferrer" data-i18n="success.githubBtn">一键提交至 GitHub 意向登记区</a>
+                <div class="pass-sub-actions">
+                  <button type="button" class="btn btn-secondary btn-sm" data-copy-receipt data-i18n="success.copyBtn">复制登记摘要</button>
+                  <button type="button" class="btn btn-ghost btn-sm" data-edit-form data-i18n="success.editBtn">修改信息</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark-wrap">
+          <img class="brand-mark theme-img-light" src="assets/brand/mark-light.svg" alt="" width="24" height="24" loading="lazy">
+          <img class="brand-mark theme-img-dark" src="assets/brand/mark-dark.svg" alt="" width="24" height="24" loading="lazy">
+        </span>
+        <div>
+          <strong>Weavelo</strong>
+          <p class="mono" data-i18n="footer.tagline">Tactile Precision Craft · Screen-First Zero-Occlusion</p>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <a href="#early-access" data-i18n="footer.waitlist">抢先体验报名</a>
+        <span aria-hidden="true">·</span>
+        <span class="mono">© 2026 Weavelo · Early Access Preview</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== NATIVE MODAL DIALOG (EARLY ACCESS) ==================== -->
+  <dialog id="waitlist-dialog" closedby="any" aria-labelledby="waitlist-dialog-title">
+    <div class="dialog-panel">
+      <div class="dialog-header">
+        <div>
+          <span class="card-pill mono">WEAVELO 2.0 · EARLY ACCESS</span>
+          <h1 id="waitlist-dialog-title" data-i18n="dialog.title">申请抢先体验资格</h1>
+        </div>
+        <form method="dialog">
+          <button type="submit" value="close" class="dialog-close" aria-label="关闭窗口" data-i18n-aria-label="dialog.close">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M5 5l10 10M15 5 5 15"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+
+      <form class="waitlist-form" id="modal-waitlist-form" data-waitlist-form novalidate>
+        <div class="form-row-2">
+          <div class="field">
+            <label for="m-wl-name" data-i18n="form.nameLabel">称呼 / GitHub ID <span class="req">*</span></label>
+            <input id="m-wl-name" name="name" type="text" required autofocus autocomplete="name" placeholder="例如：Alex 或 @your-id" data-i18n-placeholder="form.namePlaceholder">
+          </div>
+          <div class="field">
+            <label for="m-wl-email" data-i18n="form.emailLabel">联系邮箱 <span class="req">*</span></label>
+            <input id="m-wl-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+          </div>
+        </div>
+
+        <fieldset class="chip-fieldset">
+          <legend data-i18n="form.platformsLegend">常用设备平台（可多选）</legend>
+          <div class="chip-group">
+            <label class="select-chip"><input type="checkbox" name="platforms" value="macOS" checked><span>macOS</span></label>
+            <label class="select-chip"><input type="checkbox" name="platforms" value="Windows"><span>Windows</span></label>
+            <label class="select-chip"><input type="checkbox" name="platforms" value="Linux"><span>Linux</span></label>
+            <label class="select-chip"><input type="checkbox" name="platforms" value="Android"><span>Android</span></label>
+            <label class="select-chip"><input type="checkbox" name="platforms" value="Web"><span>Web</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="chip-fieldset">
+          <legend data-i18n="form.scenariosLegend">核心使用场景（可多选）</legend>
+          <div class="chip-group">
+            <label class="select-chip"><input type="checkbox" name="scenarios" value="跨设备开发与多屏协作" checked><span data-i18n="form.scDev">跨设备开发与多屏协作</span></label>
+            <label class="select-chip"><input type="checkbox" name="scenarios" value="手机随时远控电脑"><span data-i18n="form.scMobile">手机随时远控电脑</span></label>
+            <label class="select-chip"><input type="checkbox" name="scenarios" value="3D 隐私幕布办公"><span data-i18n="form.scCurtain">3D 隐私幕布办公</span></label>
+            <label class="select-chip"><input type="checkbox" name="scenarios" value="AI Agent / MCP 自动化"><span data-i18n="form.scAi">AI Agent / MCP 自动化</span></label>
+            <label class="select-chip"><input type="checkbox" name="scenarios" value="大文件与私密音频"><span data-i18n="form.scFile">大文件与私密音频</span></label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="m-wl-notes" data-i18n="form.notesLabel">最期待的特性或当前远程工具痛点（选填）</label>
+          <textarea id="m-wl-notes" name="notes" rows="2" placeholder="告诉我们你的跨设备场景与最期待的功能..." data-i18n-placeholder="form.notesPlaceholder"></textarea>
+        </div>
+
+        <p class="form-error" data-form-error role="alert" hidden></p>
+
+        <button type="submit" class="btn btn-primary btn-lg btn-block" data-i18n="form.submit">生成抢先体验意向登记</button>
+        <p class="form-footnote" data-i18n="form.privacyNote">隐私保护：提交意向单至 GitHub 公开登记区时会自动隐藏你的私人邮箱，仅提交称呼、平台与场景需求。</p>
+      </form>
+
+      <div class="waitlist-success" data-waitlist-success hidden>
+        <div class="pass-header">
+          <span class="pass-badge mono"><i class="dot-emerald" aria-hidden="true"></i>EARLY ACCESS PASS</span>
+          <span class="pass-code mono" data-pass-code>WV-EA-000000</span>
+        </div>
+        <h2 data-i18n="success.title">你的抢先体验意向已就绪</h2>
+        <p class="pass-subtitle" data-pass-subtitle data-i18n="success.desc">点击下方按钮一键提交至 GitHub 官方意向登记区（已自动脱敏私人邮箱），或复制凭证信息留存。</p>
+
+        <dl class="pass-summary mono" data-pass-summary></dl>
+
+        <div class="pass-actions">
+          <a class="btn btn-primary btn-lg btn-block" data-github-submit href="#" target="_blank" rel="noopener noreferrer" data-i18n="success.githubBtn">一键提交至 GitHub 意向登记区</a>
+          <div class="pass-sub-actions">
+            <button type="button" class="btn btn-secondary btn-sm" data-copy-receipt data-i18n="success.copyBtn">复制登记摘要</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-edit-form data-i18n="success.editBtn">修改信息</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

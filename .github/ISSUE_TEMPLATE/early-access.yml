@@ -1,0 +1,42 @@
+name: Early Access / 抢先体验意向登记
+description: Register interest for the Weavelo 2.0 Early Access preview / 登记 Weavelo 2.0 抢先体验意向
+title: "[Early Access] "
+labels: ["early-access"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢关注 **Weavelo 2.0**！请填写以下信息完成抢先体验意向登记。
+        > **隐私提示**：GitHub Issues 为公开页面，请勿在下方填写手机号、家庭地址等敏感隐私信息，建议填写 GitHub 账号或公开联系邮箱。
+  - type: input
+    id: handle
+    attributes:
+      label: 称呼 / GitHub ID
+      placeholder: "@your-handle"
+    validations:
+      required: true
+  - type: checkboxes
+    id: platforms
+    attributes:
+      label: 常用设备平台 / Platforms
+      options:
+        - label: macOS
+        - label: Windows
+        - label: Linux
+        - label: Android
+        - label: Web
+  - type: checkboxes
+    id: scenarios
+    attributes:
+      label: 核心使用场景 / Primary Use Cases
+      options:
+        - label: 跨设备开发与多屏协作 / Multi-screen development
+        - label: 手机随时远控电脑 / Mobile-to-desktop remote control
+        - label: 3D 隐私幕布远程办公 / 3D Privacy Curtain remote work
+        - label: AI Agent / MCP 自动化 / Computer Use MCP automation
+        - label: 大文件与私密音频协作 / File transfer & private remote audio
+  - type: textarea
+    id: notes
+    attributes:
+      label: 最期待的功能或当前痛点 / Wishlist & Feedback
+      placeholder: "告诉我们你希望 Weavelo 优先解决的场景或痛点..."

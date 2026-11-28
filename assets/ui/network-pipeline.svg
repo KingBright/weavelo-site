@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540" role="img" aria-label="Weavelo 3-Tier Adaptive Encrypted Routing (LAN, P2P UDP Hole Punching, Relay) and 8-Stage Zero-Copy Hardware Media Pipeline">
+  <defs>
+    <linearGradient id="boardBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D1118"/>
+      <stop offset="100%" stop-color="#131924"/>
+    </linearGradient>
+    <linearGradient id="pipeGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38CFE0"/>
+      <stop offset="50%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#7DD3FC"/>
+    </linearGradient>
+    <filter id="glowCyan" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="boardClip">
+      <rect x="0" y="0" width="1200" height="540" rx="22"/>
+    </clipPath>
+    <style>
+      .ui { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <g clip-path="url(#boardClip)">
+    <rect x="0" y="0" width="1200" height="540" fill="url(#boardBg)"/>
+    <!-- Subtle architectural dot grid -->
+    <g fill="#253041" opacity="0.45">
+      <circle cx="40" cy="40" r="1.2"/><circle cx="120" cy="40" r="1.2"/><circle cx="200" cy="40" r="1.2"/><circle cx="280" cy="40" r="1.2"/>
+      <circle cx="360" cy="40" r="1.2"/><circle cx="440" cy="40" r="1.2"/><circle cx="520" cy="40" r="1.2"/><circle cx="600" cy="40" r="1.2"/>
+      <circle cx="680" cy="40" r="1.2"/><circle cx="760" cy="40" r="1.2"/><circle cx="840" cy="40" r="1.2"/><circle cx="920" cy="40" r="1.2"/>
+      <circle cx="1000" cy="40" r="1.2"/><circle cx="1080" cy="40" r="1.2"/><circle cx="1160" cy="40" r="1.2"/>
+    </g>
+
+    <!-- ==================== SECTION 1: 3-TIER ADAPTIVE NETWORK ==================== -->
+    <text x="34" y="38" class="ui" font-size="13" font-weight="750" letter-spacing="0.06em" fill="#38CFE0">01 · THREE-TIER ADAPTIVE ENCRYPTED ROUTING</text>
+    <rect x="860" y="18" width="306" height="26" rx="13" fill="#161C26" stroke="#253041" stroke-width="1"/>
+    <text x="1013" y="35" text-anchor="middle" class="mono" font-size="10.2" fill="#34D399">Session-v3 · ChaCha20-Poly1305 · 4096 Window</text>
+
+    <!-- Left Peer Node -->
+    <rect x="34" y="72" width="198" height="196" rx="16" fill="#161C26" stroke="#2D3C52" stroke-width="1.3"/>
+    <rect x="52" y="90" width="54" height="20" rx="10" fill="#112B33"/>
+    <text x="79" y="103.5" text-anchor="middle" class="mono" font-size="9.5" fill="#38CFE0">VIEWER</text>
+    <text x="52" y="132" class="ui" font-size="15" font-weight="700" fill="#F1F5F9">Client Peer</text>
+    <text x="52" y="152" class="ui" font-size="11.2" fill="#9AA8BC">macOS · Windows · Linux</text>
+    <text x="52" y="169" class="ui" font-size="11.2" fill="#9AA8BC">Android · WebCodecs</text>
+    <line x1="52" y1="188" x2="214" y2="188" stroke="#253041" stroke-width="1"/>
+    <text x="52" y="208" class="mono" font-size="10" fill="#7DD3FC">Per-Peer Loopback UDP</text>
+    <text x="52" y="226" class="mono" font-size="10" fill="#6E7E94">Group PSK stays local</text>
+    <text x="52" y="244" class="mono" font-size="10" fill="#34D399">4-Timestamp Clock Sync</text>
+
+    <!-- Right Peer Node -->
+    <rect x="968" y="72" width="198" height="196" rx="16" fill="#161C26" stroke="#2D3C52" stroke-width="1.3"/>
+    <rect x="986" y="90" width="46" height="20" rx="10" fill="#0E2E24"/>
+    <text x="1009" y="103.5" text-anchor="middle" class="mono" font-size="9.5" fill="#34D399">HOST</text>
+    <text x="986" y="132" class="ui" font-size="15" font-weight="700" fill="#F1F5F9">Controlled Peer</text>
+    <text x="986" y="152" class="ui" font-size="11.2" fill="#9AA8BC">Displays · App Windows</text>
+    <text x="986" y="169" class="ui" font-size="11.2" fill="#9AA8BC">Audio · Input · Files</text>
+    <line x1="986" y1="188" x2="1148" y2="188" stroke="#253041" stroke-width="1"/>
+    <text x="986" y="208" class="mono" font-size="10" fill="#7DD3FC">Control UDP :39273</text>
+    <text x="986" y="226" class="mono" font-size="10" fill="#6E7E94">LAN Disc UDP :38119</text>
+    <text x="986" y="244" class="mono" font-size="10" fill="#38CFE0">wgpu 3D Curtain Ready</text>
+
+    <!-- Tier 1: LAN Direct -->
+    <line x1="232" y1="104" x2="968" y2="104" stroke="#34D399" stroke-width="2.6" stroke-dasharray="8 6" opacity="0.9">
+      <animate attributeName="stroke-dashoffset" from="28" to="0" dur="1.1s" repeatCount="indefinite"/>
+    </line>
+    <rect x="438" y="84" width="324" height="38" rx="19" fill="#0E2E24" stroke="#34D399" stroke-width="1.2"/>
+    <text x="600" y="101" text-anchor="middle" class="ui" font-size="11.5" font-weight="700" fill="#34D399">Tier 1 · LAN Direct (Priority 1)</text>
+    <text x="600" y="115" text-anchor="middle" class="mono" font-size="9.5" fill="#A7F3D0">RPDISC1 UDP :38119 → Zero-Hop Direct UDP</text>
+    <!-- Animated Packet 1 -->
+    <circle cx="320" cy="104" r="4.5" fill="#34D399" filter="url(#glowCyan)">
+      <animate attributeName="cx" values="242;958" dur="2.1s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Tier 2: P2P Direct + Stateless Rendezvous -->
+    <line x1="232" y1="172" x2="968" y2="172" stroke="#38CFE0" stroke-width="2.4" stroke-dasharray="7 6" opacity="0.88">
+      <animate attributeName="stroke-dashoffset" from="26" to="0" dur="1.4s" repeatCount="indefinite"/>
+    </line>
+    <!-- Rendezvous Control Box (Exits Media Path) -->
+    <path d="M276 172 Q342 132 426 142" fill="none" stroke="#7DD3FC" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.65"/>
+    <path d="M924 172 Q858 132 774 142" fill="none" stroke="#7DD3FC" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.65"/>
+    <rect x="426" y="130" width="348" height="24" rx="12" fill="#1D2533" stroke="#38CFE0" stroke-opacity="0.55" stroke-width="1"/>
+    <text x="600" y="145.5" text-anchor="middle" class="mono" font-size="9.5" fill="#7DD3FC">Rendezvous :3478/udp (Signaling Only · Exits Media Path)</text>
+    <rect x="416" y="158" width="368" height="32" rx="16" fill="#112B33" stroke="#38CFE0" stroke-width="1.2"/>
+    <text x="600" y="177.5" text-anchor="middle" class="ui" font-size="11.2" font-weight="700" fill="#38CFE0">Tier 2 · P2P Direct UDP Hole Punching (Punch / Ack)</text>
+    <circle cx="320" cy="172" r="4.2" fill="#38CFE0" filter="url(#glowCyan)">
+      <animate attributeName="cx" values="242;958" dur="2.6s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Tier 3: Relay Fallback -->
+    <line x1="232" y1="238" x2="968" y2="238" stroke="#FBBF24" stroke-width="2" stroke-dasharray="5 7" opacity="0.72">
+      <animate attributeName="stroke-dashoffset" from="24" to="0" dur="2.1s" repeatCount="indefinite"/>
+    </line>
+    <rect x="416" y="218" width="368" height="38" rx="19" fill="#2A200D" stroke="#FBBF24" stroke-opacity="0.7" stroke-width="1.1"/>
+    <text x="600" y="235" text-anchor="middle" class="ui" font-size="11.2" font-weight="700" fill="#FBBF24">Tier 3 · Weavelo Relay Fallback (Opaque Group Routing)</text>
+    <text x="600" y="249" text-anchor="middle" class="mono" font-size="9.5" fill="#FDE68A">UDP :39494 / WSS :8443/v1/relay · Zero Plaintext Access</text>
+
+    <!-- Divider -->
+    <line x1="34" y1="296" x2="1166" y2="296" stroke="#253041" stroke-width="1"/>
+
+    <!-- ==================== SECTION 2: 8-STAGE ZERO-COPY MEDIA PIPELINE ==================== -->
+    <text x="34" y="326" class="ui" font-size="13" font-weight="750" letter-spacing="0.06em" fill="#34D399">02 · 8-STAGE ZERO-COPY HARDWARE MEDIA &amp; MULTI-LANE PIPELINE</text>
+    <text x="1166" y="326" text-anchor="end" class="mono" font-size="10.5" fill="#9AA8BC">No Default CPU NV12→RGBA Loop · Native GPU Handles End-to-End</text>
+
+    <!-- Animated Spine Line -->
+    <line x1="60" y1="392" x2="1140" y2="392" stroke="url(#pipeGrad)" stroke-width="3" stroke-dasharray="10 6" opacity="0.85">
+      <animate attributeName="stroke-dashoffset" from="32" to="0" dur="1.2s" repeatCount="indefinite"/>
+    </line>
+
+    <!-- 8 Pipeline Stage Cards (130px wide, 12px gap: 34 + i*142) -->
+    <!-- Stage 1 -->
+    <rect x="34" y="348" width="130" height="90" rx="12" fill="#161C26" stroke="#38CFE0" stroke-width="1.2"/>
+    <text x="46" y="368" class="mono" font-size="9.5" fill="#38CFE0">STAGE 01</text>
+    <text x="46" y="388" class="ui" font-size="12" font-weight="700" fill="#F1F5F9">Native Capture</text>
+    <text x="46" y="407" class="mono" font-size="9.2" fill="#9AA8BC">SCK · WGC</text>
+    <text x="46" y="422" class="mono" font-size="9.2" fill="#9AA8BC">PipeWire · KWin</text>
+
+    <!-- Stage 2 -->
+    <rect x="176" y="348" width="130" height="90" rx="12" fill="#161C26" stroke="#38CFE0" stroke-width="1.2"/>
+    <text x="188" y="368" class="mono" font-size="9.5" fill="#38CFE0">STAGE 02</text>
+    <text x="188" y="388" class="ui" font-size="12" font-weight="700" fill="#F1F5F9">HW Encode</text>
+    <text x="188" y="407" class="mono" font-size="9.2" fill="#9AA8BC">VT · MFT · VA-API</text>
+    <text x="188" y="422" class="mono" font-size="9.2" fill="#34D399">HEVC + SPS Color</text>
+
+    <!-- Stage 3 -->
+    <rect x="318" y="348" width="130" height="90" rx="12" fill="#161C26" stroke="#2D3C52" stroke-width="1.2"/>
+    <text x="330" y="368" class="mono" font-size="9.5" fill="#7DD3FC">STAGE 03</text>
+    <text x="330" y="388" class="ui" font-size="12" font-weight="700" fill="#F1F5F9">ABR &amp; Pacer</text>
+    <text x="330" y="407" class="mono" font-size="9.2" fill="#9AA8BC">Scroll Anti-Blur</text>
+    <text x="330" y="422" class="mono" font-size="9.2" fill="#9AA8BC">Adaptive Viewport</text>
+
+    <!-- Stage 4 -->
+    <rect x="460" y="348" width="130" height="90" rx="12" fill="#161C26" stroke="#2D3C52" stroke-width="1.2"/>
+    <text x="472" y="368" class="mono" font-size="9.5" fill="#7DD3FC">STAGE 04</text>
+    <text x="472" y="388" class="ui" font-size="12" font-weight="700" fill="#F1F5F9">QoS Scheduler</text>
+    <text x="472" y="407" class="mono" font-size="9.2" fill="#9AA8BC">Realtime First</text>
+    <text x="472" y="422" class="mono" font-size="9.2" fill="#9AA8BC">Bulk Backpressure</text>
+
+    <!-- Stage 5 -->
+    <rect x="602" y="348" width="130" height="90" rx="12" fill="#161C26" stroke="#34D399" stroke-width="1.2"/>
+    <text x="614" y="368" class="mono" font-size="9.5" fill="#34D399">STAGE 05</text>
+    <text x="614" y="388" class="ui" font-size="12" font-weight="700" fill="#F1F5F9">Session-v3</text>
+    <text x="614" y="407" class="mono" font-size="9.2" fill="#9AA8BC">ChaCha20-Poly1305</text>
+    <text x="614" y="422" class="mono" font-size="9.2" fill="#9AA8BC">Compact 0x05 Wire</text>
+
+    <!-- Stage 6 -->
+    <rect x="744" y="348" width="130" height="90" rx="12" fill="#161C26" stroke="#2D3C52" stroke-width="1.2"/>
+    <text x="756" y="368" class="mono" font-size="9.5" fill="#7DD3FC">STAGE 06</text>
+    <text x="756" y="388" class="ui" font-size="12" font-weight="700" fill="#F1F5F9">Jitter Buffer</text>
+    <text x="756" y="407" class="mono" font-size="9.2" fill="#9AA8BC">4096 Replay Guard</text>
+    <text x="756" y="422" class="mono" font-size="9.2" fill="#9AA8BC">Param Set Recover</text>
+
+    <!-- Stage 7 -->
+    <rect x="886" y="348" width="130" height="90" rx="12" fill="#161C26" stroke="#38CFE0" stroke-width="1.2"/>
+    <text x="898" y="368" class="mono" font-size="9.5" fill="#38CFE0">STAGE 07</text>
+    <text x="898" y="388" class="ui" font-size="12" font-weight="700" fill="#F1F5F9">HW Decode</text>
+    <text x="898" y="407" class="mono" font-size="9.2" fill="#9AA8BC">CVPixelBuffer</text>
+    <text x="898" y="422" class="mono" font-size="9.2" fill="#9AA8BC">D3D11 · DMA-BUF</text>
+
+    <!-- Stage 8 -->
+    <rect x="1028" y="348" width="138" height="90" rx="12" fill="#112B33" stroke="#34D399" stroke-width="1.4"/>
+    <text x="1040" y="368" class="mono" font-size="9.5" fill="#34D399">STAGE 08</text>
+    <text x="1040" y="388" class="ui" font-size="12" font-weight="700" fill="#F1F5F9">Blade GPU</text>
+    <text x="1040" y="407" class="mono" font-size="9.2" fill="#A7F3D0">Metal/D3D11/VK</text>
+    <text x="1040" y="422" class="mono" font-size="9.2" fill="#38CFE0">Unified Hit-Rect</text>
+
+    <!-- Bottom Multi-Lane QoS Strip -->
+    <rect x="34" y="460" width="1132" height="54" rx="13" fill="#161C26" stroke="#253041" stroke-width="1"/>
+    <text x="54" y="491" class="ui" font-size="11.2" font-weight="700" fill="#9AA8BC">MULTI-LANE QoS:</text>
+
+    <rect x="176" y="473" width="222" height="28" rx="14" fill="#0E2E24" stroke="#34D399" stroke-opacity="0.5"/>
+    <text x="287" y="491" text-anchor="middle" class="mono" font-size="10.2" fill="#34D399">0x05 RealtimeVideo (HEVC)</text>
+
+    <rect x="412" y="473" width="234" height="28" rx="14" fill="#112B33" stroke="#38CFE0" stroke-opacity="0.5"/>
+    <text x="529" y="491" text-anchor="middle" class="mono" font-size="10.2" fill="#38CFE0">0x05 RealtimeAudio (Opus 20ms)</text>
+
+    <rect x="660" y="473" width="230" height="28" rx="14" fill="#1A2639" stroke="#7DD3FC" stroke-opacity="0.5"/>
+    <text x="775" y="491" text-anchor="middle" class="mono" font-size="10.2" fill="#7DD3FC">InteractiveControl (Input/IME)</text>
+
+    <rect x="904" y="473" width="244" height="28" rx="14" fill="#2A200D" stroke="#FBBF24" stroke-opacity="0.5"/>
+    <text x="1026" y="491" text-anchor="middle" class="mono" font-size="10.2" fill="#FBBF24">0x04 ReliableObject (Files/Clip)</text>
+  </g>
+</svg>
