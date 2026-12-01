@@ -3,14 +3,14 @@
 
   const STORAGE_SCHEME = "color-scheme";
   const STORAGE_LANG = "weavelo-site-lang";
-  const STORAGE_PASS = "weavelo-early-access-pass";
+  const STORAGE_PASS = "weavelo-early-access-pass-v2";
 
   /* ========================================================================
-     1. Bilingual Copy Dictionary (zh-CN / en)
+     1. Bilingual Copy Dictionary (zh-CN / en) — 100% Coverage
      ======================================================================== */
   const I18N = {
     "zh-CN": {
-      pageTitle: "Weavelo 2.0 — 原生硬件加速跨平台远程桌面 · 抢先体验",
+      pageTitle: "Weavelo 2.0 Alpha — 原生硬件加速跨平台远程桌面 · 抢先体验",
       "a11y.skip": "跳至正文内容",
       "nav.features": "核心体验",
       "nav.design": "Air 2.0 设计",
@@ -20,55 +20,73 @@
       "nav.cta": "申请抢先体验",
       "theme.toLight": "切换至 Prism Air 浅色主题",
       "theme.toDark": "切换至 Obsidian Craft 深色主题",
-      "hero.eyebrow": "WEAVELO 2.0 · 抢先体验意向征集",
-      "hero.eyebrowSub": "原生 Rust · 全平台零拷贝",
-      "hero.title": '把每一台设备，<br>织成一块<span class="text-gradient">无延迟</span>的原生画布。',
-      "hero.subtitle": "面向 macOS、Windows、Linux、Android 与 Web 的下一代硬件加速远程桌面与多屏协作套件。端到端 GPU 零拷贝管线、三层自适应加密网络、纯 Rust 3D 隐私幕布与原生 AI 协同——现已开启首批抢先体验报名。",
+      "hero.eyebrow": "WEAVELO 2.0 ALPHA · 抢先体验登记",
+      "hero.eyebrowSub": "原生 Rust · 硬件零拷贝管线",
+      "hero.title": '把每一台设备，<br>织成一块<span class="text-gradient">超低延迟</span>的原生画布。',
+      "hero.subtitle": "面向 macOS、Windows、Linux 与 Android 的硬件加速远程桌面与多屏协作套件（并附实验性 WebCodecs 观看端）。原生 GPU 零拷贝管线、三层自适应加密网络、纯 Rust 3D 隐私幕布与 Computer Use MCP——现已开放首批抢先体验登记。",
       "hero.primaryCta": "申请抢先体验",
       "hero.secondaryCta": "探索产品特性",
+      "hero.webChip": "Web · 实验性观看端",
       "stage.tabDesktop": "桌面工作台",
       "stage.tabSuite": "全平台矩阵",
       "stage.tabMobile": "移动随行端",
-      "stage.tabWeb": "Web 控制台",
-      "stage.capDesktop": "实机截图 · 自动响应系统与右上角 Prism Air / Obsidian Craft 实时双主题切换",
-      "stage.capSuite": "单一设计 Token 驱动桌面端、Android 端、Web 端与 3D 隐私幕布视觉体系",
-      "stage.capWeb": "轻量浏览器观看端，打开网页即可接入同一套零遮挡远控工作流",
-      "stage.mobileTitle": "把整张桌面装进口袋，也能把手机投向大屏",
-      "stage.mobileDesc": "原生硬件解码与 0-FPS 静态省电渲染，支持折叠屏自动重建 EGLSurface、双向触控板与直触切换、边缘 5dp 局部呼出细柄，不剥夺系统手势，也不遮挡远端画面。",
-      "stage.mobileLi1": "支持手机看电脑、电脑控手机、手机连手机全双向拓扑",
-      "stage.mobileLi2": "内置快捷键扩展栏（Esc / Tab / Ctrl / Alt / Cmd）与远程唤醒 WoL",
-      "stage.mobileLi3": "前后置摄像头与单应用窗口实时共享",
-      "spec.zeroCopy": "全链路 GPU 原生互操作，默认路径零 CPU 转色",
-      "spec.chroma": "端到端协商式 HEVC 4:4:4，代码与小字如本地锐利",
+      "stage.tabWeb": "Web 实验端",
+      "stage.capDesktop": "演示脱敏实机截图 · 自动响应系统与右上角 Prism Air / Obsidian Craft 实时双主题切换",
+      "stage.capSuite": "单一设计 Token 源驱动桌面端、Android 端与双屏 wgpu 3D 隐私幕布视觉体系",
+      "stage.webNotice": "当前为实验性 WebCodecs 浏览器观看端原型：用于验证 HEVC Annex B 视频流解码与实时遥测导出，接入原生 Weavelo 中继需协议适配器；设备发现、交互控制、音频与剪贴板仍在开发中。",
+      "stage.capWeb": "与原生端共享 Weavelo Air 2.0 设计 Token 与零遮挡浮窗理念，完整远控能力随后续版本逐步补齐",
+      "stage.mobileTitle": "把整张桌面装进口袋，单手也能精细操控",
+      "stage.mobileDesc": "原生硬件解码与 0-FPS 静态省电渲染，支持折叠屏自动重建 EGLSurface、双向触控板与直触切换，以及围绕真实办公痛点打造的移动端远程桌面辅助套件（按主机真实能力位自动门控）。",
+      "stage.mobileLi1": "脱离手指可调框选 + 上下文动作胶囊、「抓起 → 浏览 → 放下」分离拖拽",
+      "stage.mobileLi2": "冻结帧 1:1 无损截图、标注与端侧 OCR，支持窗口卡片分屏与文件暂存架",
+      "stage.mobileLi3": "辅助树语义吸附、原生文本拉取编辑、实时输入法徽章与手机/电脑全双向投控",
+      "spec.zeroCopy": "原生桌面默认路径零 CPU 转色，GPU 表面直出渲染",
+      "spec.chroma": "端到端硬件能力协商 HEVC 4:4:4，不支持端自动回退 4:2:0",
       "spec.network": "LAN 直连 → P2P 打洞热升级 → 加密中继无缝兜底",
-      "spec.curtain": "纯 Rust wgpu 硬件隐私幕布，支持锁屏直接远程解锁",
+      "spec.curtainVal": "12 场景",
+      "spec.curtain": "纯 Rust wgpu 硬件隐私幕布，macOS / Linux 支持锁屏直接远程解锁",
       "features.kicker": "01 · CORE ENGINEERING",
       "features.title": "每一帧、每一次按键，都按本地原生标准打磨",
       "features.desc": "拒绝 Electron 壳子与软件转码妥协。Weavelo 以纯 Rust 单二进制内核直连各平台图形与媒体底层，重新定义跨设备协作的手感。",
       "feat1.title": "8 阶段零拷贝硬件编解码管线",
-      "feat1.desc": "从系统底层直采到原生 GPU 表面直出：macOS ScreenCaptureKit + VideoToolbox + CVPixelBuffer、Windows WGC（自动隐藏黄色边框）+ Media Foundation + D3D11、Linux PipeWire / KWin + VA-API + DMA-BUF，搭配自适应码率（ABR）、快速滚动防模糊与远端可视区智能裁剪。",
+      "feat1.desc": "从系统底层直采到原生 GPU 表面直出：macOS ScreenCaptureKit + VideoToolbox + CVPixelBuffer、Windows WGC（自动隐藏黄色边框）+ Media Foundation + D3D11、Linux PipeWire / KWin + VA-API + DMA-BUF；按双端硬件能力协商 HEVC 4:4:4 或 4:2:0，并搭配 ABR、快速滚动防模糊与可视区自适应裁剪。",
       "feat2.title": "全场景零遮挡浮动 HUD",
-      "feat2.desc": "远控画面永远占满每一寸视口，不固定预留工具栏宽高，也不常驻遮挡浮窗。桌面顶部 48×4 逻辑像素微细柄仅响应显式点击，拖动远端标题栏绝不误触；支持独立应用窗口共享并携带真实 64×64 应用图标。",
-      "feat3.title": "跨系统原生级输入与私密音频",
-      "feat3.desc": "跨 OS 智能 Cmd/Ctrl 映射、远端光标形状实时同步、心跳门控 50ms 长按连发、触控板双指捏合缩放、零剪贴板污染的中文 IME 注入。连接时被控端默认本地静音、仅远端输出，并内置低延迟双向 Opus 语音对讲与手柄转发。",
-      "feat4.title": "多屏墙聚合与远程电源控制",
-      "feat4.desc": "单窗口同时拼合多台主机、多块显示器与独立应用窗口，支持自定义编排与独立焦控切换。内置 Wake-on-LAN 远程唤醒、远程锁屏/休眠电源控制，以及远端主机升级重启后的无感自动重连。",
-      "feat5.title": "四车道独立调度，传大文件绝不拖慢画面一毫秒",
-      "feat5.desc": "将实时视频、实时音频、交互输入与可靠对象传输拆分为四条独立 QoS 车道：实时画面与键鼠输入享有绝对抢占权，大文件与目录树流式传输（含 CRC32 校验与随时取消）自动施加背压；即使不打开远程视频，也可直接完成跨设备文件与剪贴板秒传。",
+      "feat2.desc": "远控画面永远占满视口，不固定预留工具栏宽高，也不常驻遮挡浮窗。桌面顶部 48×4 逻辑像素微细柄仅响应显式点击，拖动远端标题栏绝不误触；支持独立应用窗口共享并携带真实 64×64 应用图标。",
+      "hud.source": "来源",
+      "hud.files": "文件",
+      "hud.more": "更多",
+      "hud.fullscreen": "全屏",
+      "feat3.title": "跨系统原生输入与私密音频",
+      "feat3.desc": "跨 OS 智能 Cmd/Ctrl 映射、远端光标形状实时同步、心跳门控 50ms 长按连发、触控板双指捏合缩放、零剪贴板污染的中文 IME 注入。连接时被控端默认本地静音、仅远端输出，内置双向 Opus 语音对讲与手柄转发。",
+      "feat4.title": "多屏墙聚合、电源控制与移动原生辅助",
+      "feat4.desc": "单窗口拼合多台主机、显示器与独立应用窗口，支持 WoL 唤醒、远程锁屏/休眠与重启自动重连。移动端内置脱手框选、分离拖拽、1:1 无损截图标注 OCR、窗口分屏、文件暂存架与辅助树语义吸附，按主机 OS 能力诚实门控。",
+      "feat5.title": "多车道 QoS 隔离调度，传大文件不卡顿实时画面",
+      "feat5.desc": "将实时视频、实时音频、交互输入与可靠对象传输隔离在不同 QoS 车道：实时画面与键鼠输入严格优先出队，过期实时帧主动剪枝，大文件与目录树流式传输（含 CRC32 校验与随时取消）仅消费剩余带宽并施加显式背压；无需开启视频流即可跨设备快传剪贴板与文件。",
       "design.kicker": "02 · WEAVELO AIR 2.0 DESIGN SYSTEM",
       "design.title": "织光青靛与暗曜石墨，三端像素级一致的精密器物美学",
       "design.desc": "由单一设计 Token 源统一驱动 Desktop（GPUI）、Android（Compose）与 Web，主正文严格遵循 WCAG AAA ≥ 7:1 对比度。拖动下方分割手柄，实时对比 Prism Air 与 Obsidian Craft 双主题质感。",
+      "design.dragHint": "← 拖动分割手柄对比双主题 →",
       "design.cert": "桌面 · 移动 · Web 单一 Token 源自动门禁校验",
-      "curtain.kicker": "03 · AAA 3D PRIVACY CURTAIN",
+      "curtain.kicker": "03 · WGPU 3D PRIVACY CURTAIN",
       "curtain.title": "远控隐身术：你的画面，只有你能看见",
-      "curtain.desc": "基于纯 Rust wgpu 渲染引擎打造，零 WebView 依赖。远控连接时自动或一键覆盖被控端多块物理显示器——办公室里呈现灵动 3D 艺术幕布，你的远端视口依然清晰如常，更支持在主机锁屏状态下保持幕布覆盖并直接远程解锁。",
+      "curtain.desc": "基于纯 Rust wgpu 渲染引擎打造，零 WebView 依赖。远控连接时自动或一键覆盖被控端多块物理显示器——办公室里呈现 12 套内置场景中的灵动 3D 艺术幕布或极简纯黑遮罩，你的远端视口依然清晰如常；在 macOS 与 Linux 主机上还支持锁屏状态下保持幕布覆盖并直接远程解锁。",
       "curtain.shieldStatus": "物理屏已遮蔽 · 远控正常",
-      "curtain.g1Title": "锁屏直接远程解锁",
-      "curtain.g1Desc": "主机锁屏时全程维持 3D 幕布覆盖，远控端完成解锁无闪烁泄露。",
+      "curtain.g1Title": "锁屏直接远程解锁（macOS / Linux）",
+      "curtain.g1Desc": "macOS 与 Linux 主机锁屏时全程维持 3D 幕布覆盖并支持远控直解（Windows 受安全桌面机制限制暂不支持）。",
       "curtain.g2Title": "系统级严格解锁保护",
       "curtain.g2Desc": "默认自动启用，支持系统原生鉴权与 PBKDF2 自定义解锁密码，零提示遮罩与本地光标隐藏。",
-      "curtain.g3Title": "Live Shader Gallery",
-      "curtain.g3Desc": "内置实时着色器画廊运行时，支持 GLSL/WGSL 安全预检与动态分辨率缩放（DRS）。",
+      "curtain.g3Title": "Live Shader Gallery & 12 套内置场景",
+      "curtain.g3Desc": "内置实时着色器画廊（GLSL/WGSL 安全预检 + 动态分辨率缩放 DRS），除下方 10 套场景外另含极简纯黑 blackout 与 AI Arcade。",
+      "scene.cyber_kun": "苍穹鲲影",
+      "scene.aquarium": "生态水族馆",
+      "scene.cute_pet": "SDF 萌宠",
+      "scene.aurora_silk": "体积极光",
+      "scene.starship": "星舰巡航",
+      "scene.holo_prism": "全息棱镜",
+      "scene.zen_wave": "禅意光波",
+      "scene.flip_clock": "精密翻页钟",
+      "scene.cyber_build": "赛博构筑",
+      "scene.live_shader": "Shader 画廊",
       "motion.pause": "暂停动效",
       "motion.play": "恢复动效",
       "arch.kicker": "04 · ADAPTIVE NETWORKING",
@@ -81,15 +99,15 @@
       "tier3.title": "UDP / WSS 加密中继兜底",
       "tier3.desc": "严格防火墙与企业复杂网络下无缝切换至 UDP 或 TLS WebSocket 中继。中继仅做不透明密文转发，设备组密钥永不离开终端。",
       "sec.kicker": "05 · ZERO-TRUST & AI-NATIVE",
-      "sec.title": "端到端密码学底座，为人类与 AI Agent 共同设计",
+      "sec.title": "端到端密码学底座，<br>为人类与 AI Agent 共同设计",
       "sec.desc": "把安全边界钉死在终端，把控制权始终交还给用户——无论是个人多设备互联、自托管私有节点，还是面向未来的 AI 桌面协作。",
       "sec1.title": "强制端到端加密，拒绝任何静默降级",
       "sec1.desc": "配对会话全面采用 Session-v3 双向 4 次握手协议，绑定双方随机挑战与完整握手上下文，派生独立双向流量密钥。即使经过中继节点，也无法窃听或伪造任何一帧画面与按键。",
       "sec2.title": "原生 Computer Use MCP 与主机生态扩展",
-      "sec2.desc": "内置 JSON-RPC 2.0 stdio MCP 服务。在用户显式本地授权下，AI Agent 可安全获取结构化桌面快照、局部高精度放大与批处理动作编排，人类操作随时一键接管；并内建 PS5 Remote Play 桥接能力。",
-      "wl.badge": "EARLY ACCESS · 首批内测意向征集",
-      "wl.title": "抢先预约 Weavelo 2.0 体验资格",
-      "wl.desc": "我们正在分批邀请跨平台开发者、多屏创作者与极客团队参与早期体验。留下你的常用设备与核心场景，我们将在对应平台开放名额时第一时间通知你。",
+      "sec2.desc": "内置 JSON-RPC 2.0 stdio MCP 服务（weavelo-computer-use-mcp）。在本机同 UID 显式授权下，AI Agent 可执行结构化快照、稳定帧观察、高清放大、非激活后台操作与批处理动作，人类随时接管；并内建 PS5 Remote Play 桥接。",
+      "wl.badge": "EARLY ACCESS · 首批内测登记",
+      "wl.title": "抢先预约 Weavelo 2.0 Alpha 体验资格",
+      "wl.desc": "我们正在分批邀请跨平台开发者、多屏创作者与极客团队参与早期体验。留下你的常用设备与核心场景，登记将直接安全送达服务端并在开放名额时邮件通知你。",
       "wl.perk1Title": "首批抢先体验邀请",
       "wl.perk1Desc": "按报名设备组合优先发放 macOS / Windows / Linux / Android 内测资格。",
       "wl.perk2Title": "零噪音更新通知",
@@ -100,6 +118,7 @@
       "form.namePlaceholder": "例如：Alex 或 @your-id",
       "form.emailLabel": '联系邮箱 <span class="req">*</span>',
       "form.platformsLegend": "常用设备平台（可多选）",
+      "form.webOpt": "Web（实验）",
       "form.scenariosLegend": "核心使用场景（可多选）",
       "form.scDev": "跨设备开发与多屏协作",
       "form.scMobile": "手机随时远控电脑",
@@ -107,27 +126,31 @@
       "form.scAi": "AI Agent / MCP 自动化",
       "form.scFile": "大文件与私密音频",
       "form.notesLabel": "最期待的特性或当前远程工具痛点（选填）",
-      "form.notesPlaceholder": "例如：希望在 MacBook 上无延迟控制家里的 Linux 工作站与 Windows 游戏机...",
-      "form.submit": "生成抢先体验意向登记",
-      "form.submitting": "正在提交意向...",
-      "form.privacyNote": "隐私保护：提交意向单至 GitHub 公开登记区时会自动隐藏你的私人邮箱，仅提交称呼、平台与场景需求。",
+      "form.notesPlaceholder": "例如：希望在 MacBook 上超低延迟控制家里的 Linux 工作站与 Windows 游戏机...",
+      "form.submit": "提交抢先体验登记",
+      "form.submitting": "正在提交登记...",
+      "form.privacyNote": "隐私保护：你的联系邮箱将通过 HTTPS 加密直传至 Weavelo 私有登记服务，仅用于内测资格通知，绝不公开展示或共享给第三方。",
       "form.errName": "请填写你的称呼或 GitHub ID。",
       "form.errEmail": "请填写有效的联系邮箱地址。",
       "form.errPlatform": "请至少选择一个常用设备平台。",
-      "success.title": "你的抢先体验意向已就绪",
-      "success.desc": "点击下方按钮一键提交至 GitHub 官方意向登记区（已自动脱敏私人邮箱），或复制凭证信息留存。",
-      "success.descWebhook": "你的抢先体验意向已成功记录！对应平台开放名额时，我们会第一时间通过邮箱通知你。",
-      "success.githubBtn": "一键提交至 GitHub 意向登记区",
-      "success.copyBtn": "复制登记摘要",
+      "form.errNetwork": "登记服务暂时无法连接，请稍后重试，或点击此处通过 GitHub Issue 留言（不含邮箱）。",
+      "form.errRateLimit": "提交过于频繁，请稍候一分钟再试。",
+      "form.errServer": "服务端拒绝了此次请求，请检查填写内容后重试。",
+      "success.badge": "CONFIRMED · 已入库",
+      "success.title": "你的抢先体验登记已确认",
+      "success.titleUpdated": "你的抢先体验信息已更新",
+      "success.desc": "服务端已记录你的登记信息，对应平台开放名额时我们会第一时间通过邮箱通知你。",
+      "success.descUpdated": "检测到该邮箱已登记过，我们已保留原凭证号并为你更新了最新设备与场景偏好。",
+      "success.copyBtn": "复制登记凭证",
       "success.copiedBtn": "已复制到剪贴板",
-      "success.editBtn": "修改信息",
+      "success.editBtn": "修改并更新信息",
       "dialog.title": "申请抢先体验资格",
       "dialog.close": "关闭窗口",
       "footer.tagline": "Tactile Precision Craft · Screen-First Zero-Occlusion",
-      "footer.waitlist": "抢先体验报名",
+      "footer.waitlist": "抢先体验登记",
     },
     en: {
-      pageTitle: "Weavelo 2.0 — Native Hardware-Accelerated Remote Workspace · Early Access",
+      pageTitle: "Weavelo 2.0 Alpha — Native Hardware-Accelerated Remote Workspace · Early Access",
       "a11y.skip": "Skip to main content",
       "nav.features": "Features",
       "nav.design": "Air 2.0 UI",
@@ -137,55 +160,73 @@
       "nav.cta": "Request Early Access",
       "theme.toLight": "Switch to Prism Air light theme",
       "theme.toDark": "Switch to Obsidian Craft dark theme",
-      "hero.eyebrow": "WEAVELO 2.0 · EARLY ACCESS WAITLIST",
-      "hero.eyebrowSub": "Native Rust · End-to-End Zero-Copy",
-      "hero.title": 'Weave every device into one <span class="text-gradient">zero-latency</span> native canvas.',
-      "hero.subtitle": "A next-generation, hardware-accelerated remote desktop and multi-screen collaboration suite across macOS, Windows, Linux, Android, and Web. Built with zero-copy GPU pipelines, three-tier encrypted routing, pure-Rust 3D Privacy Curtain, and native Computer Use MCP.",
+      "hero.eyebrow": "WEAVELO 2.0 ALPHA · EARLY ACCESS WAITLIST",
+      "hero.eyebrowSub": "Native Rust · Hardware Zero-Copy",
+      "hero.title": 'Weave every device into one <span class="text-gradient">ultra-low-latency</span> native canvas.',
+      "hero.subtitle": "A hardware-accelerated remote desktop and multi-screen collaboration suite across macOS, Windows, Linux, and Android (plus an experimental WebCodecs viewer). Built with native GPU zero-copy pipelines, three-tier encrypted routing, pure-Rust 3D Privacy Curtain, and Computer Use MCP.",
       "hero.primaryCta": "Request Early Access",
       "hero.secondaryCta": "Explore Capabilities",
+      "hero.webChip": "Web · Experimental Viewer",
       "stage.tabDesktop": "Desktop Studio",
       "stage.tabSuite": "Full Suite",
       "stage.tabMobile": "Android Mobile",
-      "stage.tabWeb": "Web Console",
-      "stage.capDesktop": "Real product captures · Live Prism Air / Obsidian Craft theme switching",
-      "stage.capSuite": "One single token source driving Desktop GPUI, Android Compose, Web, and 3D Privacy Curtain",
-      "stage.capWeb": "Lightweight WebCodecs & WASM viewer bringing the same zero-occlusion workflow to any browser",
-      "stage.mobileTitle": "Carry your workstation in your pocket — or cast your phone to the big screen",
-      "stage.mobileDesc": "Hardware MediaCodec decoding with 0-FPS idle rendering, foldable EGLSurface recovery, seamless trackpad/direct-touch switching, and a 5dp edge handle that never hijacks system navigation gestures.",
-      "stage.mobileLi1": "Full bidirectional topology: phone-to-PC, PC-to-phone, and phone-to-phone",
-      "stage.mobileLi2": "Adaptive shortcut bar (Esc / Tab / Ctrl / Alt / Cmd) and built-in Wake-on-LAN",
-      "stage.mobileLi3": "Front/rear camera sharing and single-app window streaming",
-      "spec.zeroCopy": "Native GPU surface interop end-to-end — zero CPU color-conversion loops",
-      "spec.chroma": "Capability-negotiated HEVC 4:4:4 keeps code and typography razor sharp",
+      "stage.tabWeb": "Web (Experimental)",
+      "stage.capDesktop": "Sanitized real captures · Live Prism Air / Obsidian Craft theme switching",
+      "stage.capSuite": "Single token source driving Desktop GPUI, Android Compose, and dual-monitor wgpu 3D Privacy Curtain",
+      "stage.webNotice": "Experimental WebCodecs viewer prototype: verifies browser HEVC Annex B decoding and telemetry export. Connecting to the native Weavelo relay requires a protocol adapter; discovery, interactive control, audio, and clipboard are still in progress.",
+      "stage.capWeb": "Shares the Weavelo Air 2.0 token system and zero-occlusion layout while full interactive transport matures",
+      "stage.mobileTitle": "Carry your workstation in your pocket — with precision one-handed control",
+      "stage.mobileDesc": "Hardware MediaCodec decoding with 0-FPS idle rendering, foldable EGLSurface recovery, trackpad/direct-touch switching, and a native Mobile Remote Assist suite gated honestly by live host capabilities.",
+      "stage.mobileLi1": "Finger-free adjustable box selection with contextual action pills and decoupled Pick → Browse → Drop dragging",
+      "stage.mobileLi2": "Frozen-frame 1:1 lossless still capture, markup & on-device OCR, window card split-screen, and cross-folder File Shelf",
+      "stage.mobileLi3": "Accessibility-tree semantic snap, native remote text pull editor, live IME badge, and full bidirectional phone/PC control",
+      "spec.zeroCopy": "Native GPU surface interop on the default desktop path — zero CPU NV12-to-RGBA loops",
+      "spec.chroma": "Capability-negotiated HEVC 4:4:4 with automatic fallback to 4:2:0 on unsupported hardware",
       "spec.network": "LAN Direct → P2P hole-punch hot-upgrade → encrypted Relay fallback",
-      "spec.curtain": "Pure-Rust wgpu 3D Privacy Curtain with direct lock-screen remote unlock",
+      "spec.curtainVal": "12 Scenes",
+      "spec.curtain": "Pure-Rust wgpu 3D Privacy Curtain with lock-screen remote unlock on macOS & Linux",
       "features.kicker": "01 · CORE ENGINEERING",
       "features.title": "Every frame and keystroke engineered to feel strictly local",
       "features.desc": "No Electron bloat, no software-transcode compromises. Weavelo ships a unified native Rust engine bound directly to platform graphics and media APIs.",
       "feat1.title": "8-Stage Zero-Copy Hardware Media Pipeline",
-      "feat1.desc": "Direct OS capture straight into native GPU surfaces: macOS ScreenCaptureKit + VideoToolbox + CVPixelBuffer, Windows WGC (capture border suppressed) + Media Foundation + D3D11, and Linux PipeWire / KWin + VA-API + DMA-BUF — with ABR, scroll anti-blur, and adaptive viewport cropping.",
+      "feat1.desc": "Direct OS capture straight into native GPU surfaces: macOS ScreenCaptureKit + VideoToolbox + CVPixelBuffer, Windows WGC (capture border suppressed) + Media Foundation + D3D11, and Linux PipeWire / KWin + VA-API + DMA-BUF — negotiating HEVC 4:4:4 or 4:2:0 per hardware capability with ABR, scroll anti-blur, and adaptive viewport cropping.",
       "feat2.title": "Screen-First, Zero-Occlusion Floating HUD",
-      "feat2.desc": "The remote canvas always fills the entire viewport with zero permanent toolbars or telemetry clutter. On desktop, a subtle 48×4 handle responds only to explicit clicks so dragging remote title bars never misfires; single-window sharing includes real 64×64 app icons.",
+      "feat2.desc": "The remote canvas fills the entire viewport with zero permanent toolbars or telemetry clutter. On desktop, a subtle 48×4 handle responds only to explicit clicks so dragging remote title bars never misfires; single-window sharing includes real 64×64 app icons.",
+      "hud.source": "Source",
+      "hud.files": "Files",
+      "hud.more": "More",
+      "hud.fullscreen": "Full Screen",
       "feat3.title": "Native-Grade Input & Private Remote Audio",
-      "feat3.desc": "OS-aware Cmd/Ctrl mapping, live cursor shape sync, heartbeat-gated 50ms held-key repeat, trackpad pinch zoom, and zero-clipboard-pollution IME text commit. Host speakers mute automatically by default while streaming low-latency bidirectional Opus audio & gamepad input.",
-      "feat4.title": "Multi-Screen Wall & Remote Power Control",
-      "feat4.desc": "Aggregate displays and app windows from multiple machines inside one unified canvas with independent focus routing, Wake-on-LAN, remote lock/sleep controls, and automatic stream reconnect after host restarts.",
-      "feat5.title": "Four-Lane QoS — Bulk Transfers Never Stall Live Video",
-      "feat5.desc": "RealtimeVideo, RealtimeAudio, InteractiveControl, and ReliableObject run on isolated QoS lanes. Interactive frames and input strictly preempt bulk file/directory streaming (with CRC32 checks and cancel), and video-free quick clipboard/file sync works instantly.",
+      "feat3.desc": "OS-aware Cmd/Ctrl mapping, live cursor shape sync, heartbeat-gated 50ms held-key repeat, trackpad pinch zoom, and zero-clipboard-pollution IME text commit. Host speakers mute automatically by default while streaming bidirectional Opus audio & gamepad input.",
+      "feat4.title": "Multi-Screen Wall, Power Control & Mobile Assist",
+      "feat4.desc": "Aggregate displays and app windows from multiple machines in one canvas with WoL, remote lock/sleep, and restart reconnect. On mobile, unlock finger-free selection, decoupled drag-drop, 1:1 lossless screenshot OCR, window split-screen, File Shelf, and accessibility semantic snap.",
+      "feat5.title": "Multi-Lane QoS Isolation — Bulk Transfers Never Starve Live Video",
+      "feat5.desc": "RealtimeVideo, RealtimeAudio, InteractiveControl, and ReliableObject run on isolated QoS lanes. Live frames and input strictly dequeue first with deadline pruning, while bulk file/directory streaming (CRC32 + cancel) uses spare bandwidth under backpressure — and video-free clipboard/file sync works instantly.",
       "design.kicker": "02 · WEAVELO AIR 2.0 DESIGN SYSTEM",
       "design.title": "Prism Air & Obsidian Craft — pixel-exact precision across every platform",
       "design.desc": "A single design token source drives Desktop (GPUI), Android (Compose), and Web with automated WCAG AAA ≥ 7:1 contrast enforcement. Drag the handle below to inspect both themes side by side.",
+      "design.dragHint": "← Drag divider to compare themes →",
       "design.cert": "Automated token parity & WCAG gate across Desktop, Mobile & Web",
-      "curtain.kicker": "03 · AAA 3D PRIVACY CURTAIN",
+      "curtain.kicker": "03 · WGPU 3D PRIVACY CURTAIN",
       "curtain.title": "Work in public, keep your screen strictly private",
-      "curtain.desc": "Built in pure Rust with wgpu and zero WebView overhead. Automatically mask every physical monitor on the remote host with fluid 3D art while your remote stream stays crystal clear — including remote unlock straight from the lock screen.",
+      "curtain.desc": "Built in pure Rust with wgpu and zero WebView overhead. Mask every physical monitor on the remote host with 12 built-in 3D/Shader or blackout scenes while your remote stream stays crisp — including direct lock-screen remote unlock on macOS and Linux.",
       "curtain.shieldStatus": "Physical Display Masked · Remote Active",
-      "curtain.g1Title": "Lock-Screen Remote Unlock",
-      "curtain.g1Desc": "Unlock a locked host remotely while the 3D curtain stays seamlessly over the physical display.",
+      "curtain.g1Title": "Lock-Screen Remote Unlock (macOS / Linux)",
+      "curtain.g1Desc": "Unlock a locked macOS or Linux host remotely while the 3D curtain stays seamlessly over physical displays (Windows secure desktop is not currently supported).",
       "curtain.g2Title": "Strict OS-Native & PBKDF2 Unlock",
       "curtain.g2Desc": "Auto-enabled by default with OS authentication, custom PBKDF2 fallback, zero-hint overlay, and local cursor hiding.",
-      "curtain.g3Title": "Live Shader Gallery",
-      "curtain.g3Desc": "Built-in shader runtime featuring GLSL/WGSL safety preflight and Dynamic Resolution Scaling (DRS).",
+      "curtain.g3Title": "Live Shader Gallery & 12 Built-In Scenes",
+      "curtain.g3Desc": "Extensible shader runtime with GLSL/WGSL safety preflight and Dynamic Resolution Scaling (DRS), plus minimal blackout and AI Arcade alongside the 10 scenes below.",
+      "scene.cyber_kun": "Cyber Kun",
+      "scene.aquarium": "Aquarium",
+      "scene.cute_pet": "SDF Pet",
+      "scene.aurora_silk": "Aurora Silk",
+      "scene.starship": "Starship",
+      "scene.holo_prism": "Holo Prism",
+      "scene.zen_wave": "Zen Wave",
+      "scene.flip_clock": "Flip Clock",
+      "scene.cyber_build": "Cyber Build",
+      "scene.live_shader": "Shader Gallery",
       "motion.pause": "Pause motion",
       "motion.play": "Play motion",
       "arch.kicker": "04 · ADAPTIVE NETWORKING",
@@ -198,15 +239,15 @@
       "tier3.title": "UDP / WSS Encrypted Relay Fallback",
       "tier3.desc": "Seamless fallback over UDP or TLS WebSocket behind strict firewalls. Relays forward opaque ciphertext only — group secrets never leave paired devices.",
       "sec.kicker": "05 · ZERO-TRUST & AI-NATIVE",
-      "sec.title": "End-to-end cryptography built for both humans and AI agents",
+      "sec.title": "End-to-end cryptography built for both<br>humans and AI agents",
       "sec.desc": "Keep trust strictly on endpoints and keep humans permanently in control — whether connecting personal workstations or authorizing AI-assisted workflows.",
       "sec1.title": "Mandatory Session-v3 AEAD, zero silent downgrade",
       "sec1.desc": "Mutual 4-flight handshake binds nonces and full transcript context to derive directional ChaCha20-Poly1305 traffic keys. Neither relays nor intermediaries can inspect or forge a single frame.",
       "sec2.title": "Built-in Computer Use MCP & Console Bridge",
-      "sec2.desc": "Native JSON-RPC 2.0 stdio MCP server exposes structured snapshots, local zoom, batch actions, and CDP inspection under explicit local consent — with instant human takeover priority and a built-in PS5 Remote Play bridge.",
+      "sec2.desc": "Native JSON-RPC 2.0 stdio MCP server (weavelo-computer-use-mcp) exposes structured snapshots, stable observations, zoom, non-activating background actions, batch actions, and local CDP browser tools under explicit same-UID consent — plus a PS5 Remote Play bridge.",
       "wl.badge": "EARLY ACCESS · WAITLIST OPEN",
-      "wl.title": "Reserve your spot in Weavelo 2.0 Early Access",
-      "wl.desc": "We are inviting developers, multi-screen creators, and technical teams in waves. Share your platform mix and workflows so we can prioritize your cohort.",
+      "wl.title": "Reserve your spot in Weavelo 2.0 Alpha",
+      "wl.desc": "We are inviting developers, multi-screen creators, and technical teams in waves. Submit your platform mix and workflows directly to our waitlist service to get notified when your cohort opens.",
       "wl.perk1Title": "Priority Early Access Invites",
       "wl.perk1Desc": "Waves prioritized by platform combination across macOS, Windows, Linux, and Android.",
       "wl.perk2Title": "Zero-Noise Updates",
@@ -217,6 +258,7 @@
       "form.namePlaceholder": "e.g. Alex or @your-handle",
       "form.emailLabel": 'Email Address <span class="req">*</span>',
       "form.platformsLegend": "Primary Platforms (select all that apply)",
+      "form.webOpt": "Web (Experimental)",
       "form.scenariosLegend": "Key Use Cases (select all that apply)",
       "form.scDev": "Multi-screen dev workspace",
       "form.scMobile": "Mobile-to-desktop control",
@@ -224,20 +266,24 @@
       "form.scAi": "AI Agent / MCP automation",
       "form.scFile": "Bulk files & private audio",
       "form.notesLabel": "Wishlist or biggest remote-desktop pain point (optional)",
-      "form.notesPlaceholder": "e.g. Seamless MacBook-to-Linux workstation coding with crisp 4:4:4 text...",
-      "form.submit": "Generate Early Access Pass",
-      "form.submitting": "Submitting...",
-      "form.privacyNote": "Privacy first: pre-filled GitHub Issue registrations automatically omit your private email address and include only your handle, platforms, and workflow notes.",
+      "form.notesPlaceholder": "e.g. Ultra-low-latency MacBook-to-Linux workstation coding with crisp 4:4:4 text...",
+      "form.submit": "Submit Early Access Registration",
+      "form.submitting": "Submitting registration...",
+      "form.privacyNote": "Privacy first: your email is sent over HTTPS directly to Weavelo's private waitlist endpoint solely for early-access invites and is never published.",
       "form.errName": "Please enter your name or GitHub handle.",
       "form.errEmail": "Please enter a valid email address.",
       "form.errPlatform": "Please select at least one platform.",
-      "success.title": "Your Early Access Pass is ready",
-      "success.desc": "Submit your interest to the official GitHub Early Access queue in one click (your private email is automatically redacted), or copy the summary card.",
-      "success.descWebhook": "Your Early Access registration is confirmed! We will email you as soon as your platform cohort opens.",
-      "success.githubBtn": "Submit via GitHub Early Access Queue",
-      "success.copyBtn": "Copy Summary",
+      "form.errNetwork": "Unable to reach the waitlist service right now. Please retry in a moment, or leave a note via GitHub Issues (email omitted).",
+      "form.errRateLimit": "Too many attempts. Please wait a minute and try again.",
+      "form.errServer": "The registration request was rejected. Please review your details and try again.",
+      "success.badge": "CONFIRMED · RECORDED",
+      "success.title": "Your Early Access registration is confirmed",
+      "success.titleUpdated": "Your Early Access details are updated",
+      "success.desc": "Your registration has been saved server-side. We will email you as soon as your platform cohort opens.",
+      "success.descUpdated": "This email was already registered — we kept your existing pass ID and updated your platform and workflow preferences.",
+      "success.copyBtn": "Copy Receipt",
       "success.copiedBtn": "Copied to clipboard",
-      "success.editBtn": "Edit details",
+      "success.editBtn": "Edit & update details",
       "dialog.title": "Request Early Access",
       "dialog.close": "Close dialog",
       "footer.tagline": "Tactile Precision Craft · Screen-First Zero-Occlusion",
@@ -246,7 +292,7 @@
   };
 
   /* ========================================================================
-     2. 3D Privacy Curtain Scene Catalog
+     2. 3D Privacy Curtain Scene Catalog (1280x720 HD WebP + 280x158 thumbs)
      ======================================================================== */
   const SCENES = {
     cyber_kun: {
@@ -394,10 +440,11 @@
     document.documentElement.lang = currentLang;
     document.title = t("pageTitle");
 
+    const HTML_KEYS = new Set(["hero.title", "sec.title", "form.nameLabel", "form.emailLabel"]);
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
       const val = t(key);
-      if (key === "hero.title" || key === "form.nameLabel" || key === "form.emailLabel") {
+      if (HTML_KEYS.has(key)) {
         el.innerHTML = val;
       } else {
         el.textContent = val;
@@ -493,7 +540,7 @@
       curtainStudio.style.setProperty("--scene-secondary", scene.secondary);
     }
     if (curtainImg) {
-      curtainImg.src = `assets/curtain/${sceneId}.png`;
+      curtainImg.src = `assets/curtain/hd/${sceneId}.webp`;
       curtainImg.alt = copy.title;
     }
     if (curtainCode) curtainCode.textContent = `wgpu :: ${sceneId}`;
@@ -513,7 +560,7 @@
     btn.addEventListener("click", () => selectCurtainScene(btn.getAttribute("data-scene")));
   });
 
-  // Motion Pause/Play toggle (WCAG 2.2.2 — label changes without aria-pressed)
+  // Motion Pause/Play toggle (WCAG 2.2.2)
   const motionToggle = document.getElementById("motion-toggle");
   function updateMotionToggleLabel() {
     if (!motionToggle) return;
@@ -559,7 +606,6 @@
       waitlistDialog.returnValue = "";
     });
 
-    // Mandatory fallback for browsers without native closedby support (e.g. Safari)
     if (!("closedBy" in HTMLDialogElement.prototype)) {
       const isOutside = (e, dialog) => {
         const r = dialog.getBoundingClientRect();
@@ -579,18 +625,8 @@
   }
 
   /* ========================================================================
-     10. Early Access Registration Form & Privacy-Safe Pass Generator
+     10. Real Server-Backed Early Access Registration
      ======================================================================== */
-  function generatePassCode(seed) {
-    let hash = 2166136261;
-    const input = `${seed}-${Date.now()}`;
-    for (let i = 0; i < input.length; i++) {
-      hash ^= input.charCodeAt(i);
-      hash = Math.imul(hash, 16777619);
-    }
-    return `WV-EA-${(hash >>> 0).toString(36).toUpperCase().padStart(6, "0").slice(0, 6)}`;
-  }
-
   function maskEmail(email) {
     const parts = email.split("@");
     if (parts.length !== 2) return "***";
@@ -599,23 +635,21 @@
     return `${visible}@${parts[1]}`;
   }
 
-  function buildGitHubIssueUrl(data) {
+  function buildFallbackGitHubIssueUrl(data) {
     const cfg = window.WEAVELO_WAITLIST_CONFIG || {};
     const repo = cfg.githubIssueRepo || "KingBright/weavelo-site";
     const labels = Array.isArray(cfg.issueLabels) ? cfg.issueLabels.join(",") : "early-access";
 
-    // Privacy-safe: never embed raw private email in public GitHub Issue URL
     const title = `[Early Access] ${data.name} (${data.platforms.join(" / ")})`;
     const body = [
-      `### Weavelo 2.0 Early Access Registration`,
+      `### Weavelo 2.0 Alpha Early Access Note`,
       ``,
-      `- **Pass ID**: \`${data.code}\``,
       `- **Handle / Name**: ${data.name}`,
       `- **Platforms**: ${data.platforms.join(", ")}`,
       `- **Primary Use Cases**: ${data.scenarios.length ? data.scenarios.join(", ") : "General"}`,
       data.notes ? `- **Wishlist / Notes**: ${data.notes}` : "",
       ``,
-      `> *Note: Private email address was intentionally omitted from this public registration issue.*`,
+      `> *Note: Private email address was intentionally omitted from this public issue.*`,
     ]
       .filter(Boolean)
       .join("\n");
@@ -626,39 +660,64 @@
 
   function buildPlainReceipt(data) {
     return [
-      `Weavelo 2.0 Early Access Pass (${data.code})`,
+      `Weavelo 2.0 Alpha Early Access Receipt (${data.code})`,
       `Handle: ${data.name}`,
-      `Email: ${data.email}`,
+      `Email: ${maskEmail(data.email)}`,
       `Platforms: ${data.platforms.join(", ")}`,
       `Use Cases: ${data.scenarios.join(", ") || "-"}`,
+      data.recordedAt ? `Recorded At: ${data.recordedAt}` : "",
       data.notes ? `Notes: ${data.notes}` : "",
     ]
       .filter(Boolean)
       .join("\n");
   }
 
+  function populateFormsFromData(data) {
+    if (!data) return;
+    document.querySelectorAll("[data-waitlist-form]").forEach((form) => {
+      const nameInput = form.querySelector('input[name="name"]');
+      const emailInput = form.querySelector('input[name="email"]');
+      const notesInput = form.querySelector('textarea[name="notes"]');
+      if (nameInput) nameInput.value = data.name || "";
+      if (emailInput) emailInput.value = data.email || "";
+      if (notesInput) notesInput.value = data.notes || "";
+
+      const platSet = new Set(data.platforms || []);
+      form.querySelectorAll('input[name="platforms"]').forEach((cb) => {
+        cb.checked = platSet.has(cb.value);
+      });
+
+      const scenSet = new Set(data.scenarios || []);
+      form.querySelectorAll('input[name="scenarios"]').forEach((cb) => {
+        cb.checked = scenSet.has(cb.value);
+      });
+    });
+  }
+
   function renderPassSummary(container, data) {
     const summaryEl = container.querySelector("[data-pass-summary]");
     const codeEl = container.querySelector("[data-pass-code]");
-    const ghLink = container.querySelector("[data-github-submit]");
+    const titleEl = container.querySelector(".waitlist-success h3, .waitlist-success h2");
     const subtitleEl = container.querySelector("[data-pass-subtitle]");
 
     if (codeEl) codeEl.textContent = data.code;
-    if (ghLink) {
-      ghLink.href = buildGitHubIssueUrl(data);
-      ghLink.hidden = Boolean(data.submittedViaWebhook);
+    if (titleEl) {
+      titleEl.textContent = data.duplicate ? t("success.titleUpdated") : t("success.title");
     }
     if (subtitleEl) {
-      subtitleEl.textContent = data.submittedViaWebhook ? t("success.descWebhook") : t("success.desc");
+      subtitleEl.textContent = data.duplicate ? t("success.descUpdated") : t("success.desc");
     }
     if (summaryEl) {
       summaryEl.innerHTML = "";
       const rows = [
         [currentLang === "en" ? "Handle" : "称呼 / ID", data.name],
-        [currentLang === "en" ? "Email (local)" : "联系邮箱（本地脱敏）", maskEmail(data.email)],
+        [currentLang === "en" ? "Email (stored privately)" : "联系邮箱（已加密留存）", maskEmail(data.email)],
         [currentLang === "en" ? "Platforms" : "常用平台", data.platforms.join(" · ")],
         [currentLang === "en" ? "Use Cases" : "使用场景", data.scenarios.join(" · ") || "—"],
       ];
+      if (data.recordedAt) {
+        rows.push([currentLang === "en" ? "Recorded" : "入库时间", data.recordedAt.replace("T", " ").replace("Z", " UTC")]);
+      }
       rows.forEach(([label, value]) => {
         const row = document.createElement("div");
         const dt = document.createElement("dt");
@@ -686,70 +745,104 @@
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (errorEl) errorEl.hidden = true;
+      if (errorEl) {
+        errorEl.hidden = true;
+        errorEl.innerHTML = "";
+      }
 
       const fd = new FormData(form);
       const name = String(fd.get("name") || "").trim();
       const email = String(fd.get("email") || "").trim();
+      const website = String(fd.get("website") || "").trim();
       const platforms = fd.getAll("platforms").map(String);
       const scenarios = fd.getAll("scenarios").map(String);
       const notes = String(fd.get("notes") || "").trim();
 
-      const showError = (msg) => {
-        if (errorEl) {
-          errorEl.textContent = msg;
-          errorEl.hidden = false;
+      const showError = (msg, fallbackData) => {
+        if (!errorEl) return;
+        errorEl.textContent = msg;
+        if (fallbackData) {
+          const link = document.createElement("a");
+          link.href = buildFallbackGitHubIssueUrl(fallbackData);
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.style.textDecoration = "underline";
+          link.style.marginLeft = "6px";
+          link.textContent = currentLang === "en" ? "GitHub Issue" : "GitHub 备用入口";
+          errorEl.append(link);
         }
+        errorEl.hidden = false;
       };
 
       if (!name) return showError(t("form.errName"));
       if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showError(t("form.errEmail"));
       if (platforms.length === 0) return showError(t("form.errPlatform"));
 
-      const passData = {
-        code: generatePassCode(email),
+      const payload = {
         name,
         email,
+        website,
         platforms,
         scenarios,
         notes,
-        createdAt: new Date().toISOString(),
-        submittedViaWebhook: false,
+        lang: currentLang,
       };
 
       const endpoint = window.WEAVELO_WAITLIST_CONFIG?.endpoint?.trim();
-      if (endpoint) {
-        if (submitBtn) {
-          submitBtn.disabled = true;
-          submitBtn.textContent = t("form.submitting");
-        }
-        try {
-          const res = await fetch(endpoint, {
-            method: "POST",
-            headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify(passData),
-          });
-          if (res.ok) {
-            passData.submittedViaWebhook = true;
-          }
-        } catch {
-          // Gracefully fall back to local pass + GitHub Issue submission
-        } finally {
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.textContent = t("form.submit");
-          }
-        }
+      if (!endpoint) {
+        return showError(t("form.errNetwork"), payload);
       }
 
-      lastPassData = passData;
-      try {
-        localStorage.setItem(STORAGE_PASS, JSON.stringify(passData));
-      } catch {}
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = t("form.submitting");
+      }
 
-      document.querySelectorAll(".waitlist-card, .dialog-panel").forEach((c) => {
-        showPassInContainer(c, passData);
-      });
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.status === 429) {
+          showError(t("form.errRateLimit"));
+          return;
+        }
+        if (!res.ok || !data.ok || !data.passCode) {
+          showError(t("form.errServer"));
+          return;
+        }
+
+        const confirmedPass = {
+          code: String(data.passCode),
+          duplicate: Boolean(data.duplicate),
+          recordedAt: String(data.recordedAt || new Date().toISOString()),
+          name,
+          email,
+          platforms,
+          scenarios,
+          notes,
+          confirmedByServer: true,
+        };
+
+        lastPassData = confirmedPass;
+        populateFormsFromData(confirmedPass);
+        try {
+          localStorage.setItem(STORAGE_PASS, JSON.stringify(confirmedPass));
+        } catch {}
+
+        document.querySelectorAll(".waitlist-card, .dialog-panel").forEach((c) => {
+          showPassInContainer(c, confirmedPass);
+        });
+      } catch {
+        showError(t("form.errNetwork"), payload);
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = t("form.submit");
+        }
+      }
     });
 
     container?.querySelector("[data-copy-receipt]")?.addEventListener("click", async (e) => {
@@ -765,6 +858,7 @@
     });
 
     container?.querySelector("[data-edit-form]")?.addEventListener("click", () => {
+      populateFormsFromData(lastPassData);
       document.querySelectorAll(".waitlist-card, .dialog-panel").forEach((c) => {
         const f = c.querySelector("[data-waitlist-form]");
         const s = c.querySelector("[data-waitlist-success]");
@@ -779,7 +873,6 @@
      ======================================================================== */
   const prefersMotion = window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
 
-  // Scroll Progress Indicator fallback
   if (prefersMotion && !CSS.supports("animation-timeline", "scroll()")) {
     const progressEl = document.getElementById("scroll-progress");
     if (progressEl) {
@@ -793,7 +886,6 @@
     }
   }
 
-  // Scroll Entry Reveal fallback via IntersectionObserver
   if (prefersMotion && !CSS.supports("(animation-timeline: view()) and (animation-range: entry)")) {
     const reveals = document.querySelectorAll(".reveal");
     if ("IntersectionObserver" in window) {
@@ -816,7 +908,7 @@
   }
 
   /* ========================================================================
-     12. Restore Saved Preferences & Pass State
+     12. Restore Saved Preferences & Confirmed Pass State
      ======================================================================== */
   try {
     const savedLang = localStorage.getItem(STORAGE_LANG);
@@ -829,8 +921,9 @@
     const savedPass = localStorage.getItem(STORAGE_PASS);
     if (savedPass) {
       const parsed = JSON.parse(savedPass);
-      if (parsed && parsed.code && parsed.name) {
+      if (parsed && parsed.confirmedByServer && parsed.code && parsed.name) {
         lastPassData = parsed;
+        populateFormsFromData(parsed);
         document.querySelectorAll(".waitlist-card, .dialog-panel").forEach((c) => {
           showPassInContainer(c, parsed);
         });
