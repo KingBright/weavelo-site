@@ -114,7 +114,7 @@
               <svg viewBox="0 0 20 20" width="17" height="17" fill="currentColor" aria-hidden="true">
                 <path d="M6.4 4.7a1 1 0 0 1 1.52-.85l7.9 4.8a1 1 0 0 1 0 1.7l-7.9 4.8A1 1 0 0 1 6.4 14.3V4.7Z"/>
               </svg>
-              <span data-i18n="hero.watchDemo">观看产品演示 (1:24)</span>
+              <span data-i18n="hero.watchDemo">观看产品演示</span>
             </button>
             <a href="#features" class="btn btn-ghost btn-lg" data-i18n="hero.secondaryCta">探索产品特性</a>
           </div>
@@ -278,7 +278,7 @@
               <span class="card-pill mono">SCREEN-FIRST UX</span>
             </div>
             <h3 data-i18n="feat2.title">全场景零遮挡浮动 HUD</h3>
-            <p data-i18n="feat2.desc">远控画面永远占满视口，不固定预留工具栏宽高，也不常驻遮挡浮窗。桌面顶部 48×4 逻辑像素微细柄仅响应显式点击，拖动远端标题栏绝不误触；支持独立应用窗口共享并携带真实 64×64 应用图标。</p>
+            <p data-i18n="feat2.desc">远控画面永远占满视口，不固定预留工具栏宽高，也不常驻遮挡浮窗。桌面顶部 48×4 逻辑像素微细柄仅响应显式点击，拖动远端标题栏绝不误触；支持独立应用窗口、整屏与前后置摄像头一键切换。</p>
             <div class="hud-mini-demo" aria-hidden="true">
               <div class="hud-handle"></div>
               <div class="hud-pill-row mono">
@@ -293,35 +293,52 @@
           <!-- Card 3: Native Input & Private Audio -->
           <article class="bento-card reveal">
             <div class="bento-top">
-              <span class="card-pill mono">NATIVE INPUT & AUDIO</span>
+              <span class="card-pill mono">NATIVE INPUT &amp; AUDIO</span>
             </div>
             <h3 data-i18n="feat3.title">跨系统原生输入与私密音频</h3>
-            <p data-i18n="feat3.desc">跨 OS 智能 Cmd/Ctrl 映射、远端光标形状实时同步、心跳门控 50ms 长按连发、触控板双指捏合缩放、零剪贴板污染的中文 IME 注入。连接时被控端默认本地静音、仅远端输出，内置双向 Opus 语音对讲与手柄转发。</p>
+            <p data-i18n="feat3.desc">跨 OS 智能 Cmd↔Ctrl 映射（可选原样透传）、远端光标形状实时同步、心跳门控 50ms 长按连发、触控板双指捏合缩放、零剪贴板污染的中文 IME 注入。连接时被控端默认本地静音、仅远端输出，内置双向 Opus 语音对讲与手柄转发。</p>
           </article>
 
-          <!-- Card 4: Screen Wall & Mobile Assist -->
-          <article class="bento-card reveal">
+          <!-- Card 4: App-Level Streaming & Instant Multi-Screen Switching (Wide) -->
+          <article class="bento-card bento-card--wide reveal">
             <div class="bento-top">
-              <span class="card-pill mono">SCREEN WALL & ASSIST</span>
+              <span class="card-pill mono">APP-LEVEL STREAMING &amp; SCREEN WALL</span>
+              <span class="card-metric mono">Cmd/Ctrl+0 · POP OUT / DOCK</span>
             </div>
-            <h3 data-i18n="feat4.title">多屏墙聚合、电源控制与移动原生辅助</h3>
-            <p data-i18n="feat4.desc">单窗口拼合多台主机、显示器与独立应用窗口，支持 WoL 唤醒、远程锁屏/休眠与重启自动重连。移动端内置脱手框选、分离拖拽、1:1 无损截图标注 OCR、窗口分屏、文件暂存架与辅助树语义吸附，按主机 OS 能力诚实门控。</p>
+            <h3 data-i18n="featApp.title">应用级独立串流、快捷多屏切换与双向主动投屏</h3>
+            <p data-i18n="featApp.desc">不止看整块屏幕——可直接按单个应用窗口独立捕获与串流（携带真实 64×64 应用图标），拖动本地窗口即可同步调整远端应用尺寸，或一键将多窗口整齐网格排布。同一主机支持并发多源窗口与单窗自定义 FPS/码率，按 Cmd/Ctrl+0 秒切多画面屏幕墙、随时「独立成新窗口」或「收回屏幕墙」，并支持主动「发送屏幕或应用」反向投送给任意设备。</p>
+            <div class="pipeline-pills mono">
+              <span data-i18n="featApp.p1">单应用窗口独立串流</span>
+              <span data-i18n="featApp.p2">快捷多屏 / 多源秒切</span>
+              <span data-i18n="featApp.p3">独立弹出 ↔ 收回屏幕墙</span>
+              <span data-i18n="featApp.p4">发送屏幕或应用（主动投屏）</span>
+              <span data-i18n="featApp.p5">主机窗口一键网格排布</span>
+            </div>
           </article>
 
           <!-- Card 5: Multi-Lane QoS & Video-Free Transfer (Wide) -->
           <article class="bento-card bento-card--wide reveal">
             <div class="bento-top">
-              <span class="card-pill mono">MULTI-LANE QoS SCHEDULER</span>
+              <span class="card-pill mono">MULTI-LANE QoS · ZERO-ACCOUNT</span>
               <span class="card-metric mono">REALTIME PREEMPTION</span>
             </div>
-            <h3 data-i18n="feat5.title">多车道 QoS 隔离调度，传大文件不卡顿实时画面</h3>
-            <p data-i18n="feat5.desc">将实时视频、实时音频、交互输入与可靠对象传输隔离在不同 QoS 车道：实时画面与键鼠输入严格优先出队，过期实时帧主动剪枝，大文件与目录树流式传输（含 CRC32 校验与随时取消）仅消费剩余带宽并施加显式背压；无需开启视频流即可跨设备快传剪贴板与文件。</p>
+            <h3 data-i18n="feat5.title">多车道 QoS 隔离调度，无视频秒传文件与剪贴板</h3>
+            <p data-i18n="feat5.desc">实时视频、实时音频、交互输入与可靠对象传输隔离在不同 QoS 车道：实时画面与键鼠输入严格优先出队，大文件与目录树流式传输（CRC32 校验 + 随时取消）仅消费剩余带宽并施加背压；无需打开视频流即可跨设备秒传文件与剪贴板，且支持无账号登录与私有节点完全自托管。</p>
             <div class="qos-bars" aria-hidden="true">
               <div class="qos-row"><span class="mono">0x05 RealtimeVideo</span><div class="qos-track"><div class="qos-fill qos-fill--emerald" style="width:94%"></div></div><span class="mono qos-prio">P0</span></div>
               <div class="qos-row"><span class="mono">0x05 RealtimeAudio</span><div class="qos-track"><div class="qos-fill qos-fill--cyan" style="width:88%"></div></div><span class="mono qos-prio">P0</span></div>
               <div class="qos-row"><span class="mono">InteractiveControl</span><div class="qos-track"><div class="qos-fill qos-fill--sky" style="width:98%"></div></div><span class="mono qos-prio">P0</span></div>
               <div class="qos-row"><span class="mono">0x04 ReliableObject</span><div class="qos-track"><div class="qos-fill qos-fill--amber" style="width:62%"></div></div><span class="mono qos-prio">P1 · Backpressure</span></div>
             </div>
+          </article>
+
+          <!-- Card 6: Mobile Native Assist & Power -->
+          <article class="bento-card reveal">
+            <div class="bento-top">
+              <span class="card-pill mono">MOBILE ASSIST &amp; POWER</span>
+            </div>
+            <h3 data-i18n="feat4.title">移动端单手原生辅助与全拓扑控制</h3>
+            <p data-i18n="feat4.desc">手机控电脑内置脱手可调框选与动作胶囊、「抓起 → 浏览 → 放下」分离拖拽、冻结帧 1:1 无损截图标注 OCR、窗口快捷分屏、跨目录文件暂存架、辅助树语义吸附与原生文本拉取编辑；同时支持电脑控手机、手机连手机、WoL 唤醒与重启自动重连。</p>
           </article>
         </div>
       </div>
@@ -547,9 +564,9 @@
           <!-- Pillar 1: Session-v3 Security -->
           <article class="pillar-card reveal">
             <div class="pillar-header">
-              <span class="card-pill mono">SESSION-V3 CRYPTOGRAPHY</span>
-              <h3 data-i18n="sec1.title">强制端到端加密，拒绝任何静默降级</h3>
-              <p data-i18n="sec1.desc">配对会话全面采用 Session-v3 双向 4 次握手协议，绑定双方随机挑战与完整握手上下文，派生独立双向流量密钥。即使经过中继节点，也无法窃听或伪造任何一帧画面与按键。</p>
+              <span class="card-pill mono">SESSION-V3 · ZERO ACCOUNT</span>
+              <h3 data-i18n="sec1.title">零账号强制端到端加密，支持私有节点自托管</h3>
+              <p data-i18n="sec1.desc">无需注册云账号，通过高熵设备组 PSK 二维码或邀请码配对；配对会话全面采用 Session-v3 双向 4 次握手，派生独立双向流量密钥，且支持完全自托管 P2P Rendezvous 与 Relay，设备组密钥永不离开终端。</p>
             </div>
             <dl class="crypto-specs mono">
               <div><dt>AEAD Cipher</dt><dd>ChaCha20-Poly1305</dd></div>
@@ -564,8 +581,8 @@
           <article class="pillar-card reveal">
             <div class="pillar-header">
               <span class="card-pill mono">AI-NATIVE COMPUTER USE</span>
-              <h3 data-i18n="sec2.title">原生 Computer Use MCP 与主机生态扩展</h3>
-              <p data-i18n="sec2.desc">内置 JSON-RPC 2.0 stdio MCP 服务（weavelo-computer-use-mcp）。在本机同 UID 显式授权下，AI Agent 可执行结构化快照、稳定帧观察、高清放大、非激活后台操作与批处理动作，人类随时接管；并内建 PS5 Remote Play 桥接。</p>
+              <h3 data-i18n="sec2.title">原生 Computer Use MCP、AI 画中画监控与生态扩展</h3>
+              <p data-i18n="sec2.desc">内置 JSON-RPC 2.0 stdio MCP 服务（weavelo-computer-use-mcp）。在同 UID 显式授权下，AI Agent 可执行结构化快照、稳定帧观察、高清放大、非激活后台操作（weavelo_cua_bg_act）与批处理动作，搭配紧凑 AI 画中画监控视窗，人类随时接管；并内建 PS5 Remote Play 桥接。</p>
             </div>
             <div class="code-preview" aria-label="Actual MCP server tool registry">
               <div class="code-bar mono">
