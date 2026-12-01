@@ -25,6 +25,7 @@
       "hero.title": '把每一台设备，<br>织成一块<span class="text-gradient">超低延迟</span>的原生画布。',
       "hero.subtitle": "面向 macOS、Windows、Linux 与 Android 的硬件加速远程桌面与多屏协作套件（并附实验性 WebCodecs 观看端）。原生 GPU 零拷贝管线、三层自适应加密网络、纯 Rust 3D 隐私幕布与 Computer Use MCP——现已开放首批抢先体验登记。",
       "hero.primaryCta": "申请抢先体验",
+      "hero.watchDemo": "观看产品演示 (1:24)",
       "hero.secondaryCta": "探索产品特性",
       "hero.webChip": "Web · 实验性观看端",
       "stage.tabDesktop": "桌面工作台",
@@ -146,6 +147,8 @@
       "success.editBtn": "修改并更新信息",
       "dialog.title": "申请抢先体验资格",
       "dialog.close": "关闭窗口",
+      "video.title": "Weavelo 2.0 产品演示片",
+      "video.meta": "1080p HD · 原生双主题实机界面 · wgpu 3D 隐私幕布实拍 · 中文旁白与原创配乐",
       "footer.tagline": "Tactile Precision Craft · Screen-First Zero-Occlusion",
       "footer.waitlist": "抢先体验登记",
     },
@@ -165,6 +168,7 @@
       "hero.title": 'Weave every device into one <span class="text-gradient">ultra-low-latency</span> native canvas.',
       "hero.subtitle": "A hardware-accelerated remote desktop and multi-screen collaboration suite across macOS, Windows, Linux, and Android (plus an experimental WebCodecs viewer). Built with native GPU zero-copy pipelines, three-tier encrypted routing, pure-Rust 3D Privacy Curtain, and Computer Use MCP.",
       "hero.primaryCta": "Request Early Access",
+      "hero.watchDemo": "Watch Product Film (1:24)",
       "hero.secondaryCta": "Explore Capabilities",
       "hero.webChip": "Web · Experimental Viewer",
       "stage.tabDesktop": "Desktop Studio",
@@ -286,6 +290,8 @@
       "success.editBtn": "Edit & update details",
       "dialog.title": "Request Early Access",
       "dialog.close": "Close dialog",
+      "video.title": "Weavelo 2.0 Product Film",
+      "video.meta": "1080p HD · Real Dual-Theme Captures · Pure Rust wgpu 3D Curtain · Narrated Walkthrough",
       "footer.tagline": "Tactile Precision Craft · Screen-First Zero-Occlusion",
       "footer.waitlist": "Join Waitlist",
     },
@@ -590,6 +596,43 @@
      9. Native Modal Dialog + Safari closedby="any" Fallback
      ======================================================================== */
   const waitlistDialog = document.getElementById("waitlist-dialog");
+  const demoVideoDialog = document.getElementById("demo-video-dialog");
+  const demoVideoPlayer = document.getElementById("demo-video-player");
+
+  function attachSafariBackdropClose(dialog) {
+    if (!dialog || "closedBy" in HTMLDialogElement.prototype) return;
+    const isOutside = (e) => {
+      const r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    let pressedOutside = false;
+    dialog.addEventListener("pointerdown", (e) => {
+      pressedOutside = isOutside(e);
+    });
+    dialog.addEventListener("pointerup", (e) => {
+      if (pressedOutside && isOutside(e)) {
+        dialog.close();
+      }
+      pressedOutside = false;
+    });
+  }
+
+  document.querySelectorAll("[data-open-demo-video]").forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      if (demoVideoDialog && typeof demoVideoDialog.showModal === "function") {
+        demoVideoDialog.showModal();
+        demoVideoPlayer?.play().catch(() => {});
+      }
+    });
+  });
+
+  if (demoVideoDialog) {
+    demoVideoDialog.addEventListener("close", () => {
+      demoVideoDialog.returnValue = "";
+      demoVideoPlayer?.pause();
+    });
+    attachSafariBackdropClose(demoVideoDialog);
+  }
 
   document.querySelectorAll("[data-open-waitlist]").forEach((trigger) => {
     trigger.addEventListener("click", () => {
@@ -605,23 +648,7 @@
     waitlistDialog.addEventListener("close", () => {
       waitlistDialog.returnValue = "";
     });
-
-    if (!("closedBy" in HTMLDialogElement.prototype)) {
-      const isOutside = (e, dialog) => {
-        const r = dialog.getBoundingClientRect();
-        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-      };
-      let pressedOutside = false;
-      waitlistDialog.addEventListener("pointerdown", (e) => {
-        pressedOutside = isOutside(e, waitlistDialog);
-      });
-      waitlistDialog.addEventListener("pointerup", (e) => {
-        if (pressedOutside && isOutside(e, waitlistDialog)) {
-          waitlistDialog.close();
-        }
-        pressedOutside = false;
-      });
-    }
+    attachSafariBackdropClose(waitlistDialog);
   }
 
   /* ========================================================================

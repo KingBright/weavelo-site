@@ -2146,6 +2146,37 @@ dialog::backdrop {
   color: var(--text-primary);
 }
 
+.video-dialog {
+  width: min(1020px, calc(100% - 28px));
+}
+
+.video-dialog-panel {
+  padding: clamp(16px, 2.4vw, 26px);
+  display: grid;
+  gap: 14px;
+}
+
+.video-player-frame {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #05070B;
+  border: 1px solid var(--border-strong);
+  aspect-ratio: 16 / 9;
+}
+
+.video-player-frame video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.video-dialog-meta {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--text-tertiary);
+}
+
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */

@@ -110,7 +110,13 @@
                 <path d="M4.5 10h11M10.8 5.2 15.6 10l-4.8 4.8"/>
               </svg>
             </button>
-            <a href="#features" class="btn btn-secondary btn-lg" data-i18n="hero.secondaryCta">探索产品特性</a>
+            <button type="button" class="btn btn-secondary btn-lg" data-open-demo-video>
+              <svg viewBox="0 0 20 20" width="17" height="17" fill="currentColor" aria-hidden="true">
+                <path d="M6.4 4.7a1 1 0 0 1 1.52-.85l7.9 4.8a1 1 0 0 1 0 1.7l-7.9 4.8A1 1 0 0 1 6.4 14.3V4.7Z"/>
+              </svg>
+              <span data-i18n="hero.watchDemo">观看产品演示 (1:24)</span>
+            </button>
+            <a href="#features" class="btn btn-ghost btn-lg" data-i18n="hero.secondaryCta">探索产品特性</a>
           </div>
 
           <div class="hero-platforms" aria-label="Supported platforms">
@@ -718,6 +724,31 @@
       </div>
     </div>
   </footer>
+
+  <!-- ==================== NATIVE MODAL DIALOG (PRODUCT DEMO FILM) ==================== -->
+  <dialog id="demo-video-dialog" class="video-dialog" closedby="any" aria-labelledby="demo-video-title">
+    <div class="video-dialog-panel">
+      <div class="dialog-header">
+        <div>
+          <span class="card-pill mono">WEAVELO 2.0 ALPHA · PRODUCT FILM</span>
+          <h1 id="demo-video-title" data-i18n="video.title">Weavelo 2.0 产品演示片</h1>
+        </div>
+        <form method="dialog">
+          <button type="submit" value="close" class="dialog-close" aria-label="关闭窗口" data-i18n-aria-label="dialog.close">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M5 5l10 10M15 5 5 15"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+      <div class="video-player-frame">
+        <video id="demo-video-player" controls playsinline preload="none" poster="assets/video/weavelo-2.0-poster.jpg" width="1920" height="1080">
+          <source src="assets/video/weavelo-2.0-demo.mp4" type="video/mp4">
+        </video>
+      </div>
+      <p class="video-dialog-meta mono" data-i18n="video.meta">1080p HD · 原生双主题实机界面 · wgpu 3D 隐私幕布实拍 · 中文旁白与原创配乐</p>
+    </div>
+  </dialog>
 
   <!-- ==================== NATIVE MODAL DIALOG (EARLY ACCESS) ==================== -->
   <dialog id="waitlist-dialog" closedby="any" aria-labelledby="waitlist-dialog-title">
